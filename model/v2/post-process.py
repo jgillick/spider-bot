@@ -27,6 +27,7 @@ ALL_LEG_BITS = sum(LEG_BITS.values())
 
 
 def main(tree):
+    tree = flip_tibia_axes(tree)
     tree = joint_limits(tree)
     tree = add_foot_friction(tree)
     tree = collision_groups(tree)
@@ -42,6 +43,24 @@ def joint_limits(tree):
         joint = tree.find(f".//joint[@name='{name}']")
         if joint is not None:
             joint.set("range", f"{limits[0]} {limits[1]}")
+    return tree
+
+
+def flip_tibia_axes(tree):
+    """
+    Reverse the tibia joint axes, so a positive tibia angle turns the same way as its motor.
+    The tibia motors are mounted facing the opposite way from the hip and femur motors.
+    Only axes that still point along -X are flipped, so running this twice is safe.
+    """
+    for joint in tree.findall(".//joint"):
+        if not re.match(r"^[RL][1-4]_Tibia$", joint.get("name", "")):
+            continue
+        axis = [float(v) for v in joint.get("axis").split()]
+        if axis[0] >= 0:
+            continue
+        joint.set("axis", " ".join(repr(-v) for v in axis))
+        lower, upper = (float(v) for v in joint.get("range").split())
+        joint.set("range", f"{-upper} {-lower}")
     return tree
 
 
