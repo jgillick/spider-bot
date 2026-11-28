@@ -93,7 +93,7 @@ class BaseSpiderRobotEnv(ManagedEnvironment):
                     grid_height=0.04,
                     platform_width=0.0,
                     horizontal_scale=0.0625,
-                )
+                ),
             ]
         self.terrain_layout = terrain.TerrainLayout(
             self.scene,
@@ -113,11 +113,11 @@ class BaseSpiderRobotEnv(ManagedEnvironment):
             ),
         )
 
-        # IMU Sensor
+        # IMU Sensor, at the IMU link origin (the center of the top of the IMU circuit board)
         self.imu = self.scene.add_sensor(
             gs.sensors.IMU(
                 entity_idx=self.robot.idx,
-                pos_offset=(0.24, 0.0, 0.0),
+                link_idx_local=self.robot.get_link("IMU").idx_local,
                 euler_offset=(0.0, 0.0, 0.0),
                 acc_noise=(0.01, 0.01, 0.01),
                 gyro_noise=(0.01, 0.01, 0.01),
