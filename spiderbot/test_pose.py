@@ -1,3 +1,4 @@
+import math
 import os
 import torch
 import genesis as gs
@@ -10,7 +11,7 @@ if TYPE_CHECKING:
 THIS_DIR = os.path.dirname(os.path.abspath(__file__))
 SPIDER_XML = os.path.abspath(os.path.join(THIS_DIR, "../model/v2/SpiderBot.xml"))
 
-PD_KP = 50.0
+PD_KP = 5.0
 PD_KV = 0.5
 DAMPING = 0.04
 ARMATURE = 0.0020
@@ -22,8 +23,8 @@ INITIAL_QUAT = [1.0, 0.0, 0.0, 0.0]
 
 GROUND_FEMUR = 0.01
 GROUND_TIBIA = 2.6
-STABLE_FEMUR = -0.8
-STABLE_TIBIA = 0.6
+STABLE_FEMUR = -0.4
+STABLE_TIBIA = 0.5
 
 STABLE_POS = {
     "R1_Hip": 0.9,
@@ -51,6 +52,7 @@ STABLE_POS = {
     "L4_Femur": STABLE_FEMUR,
     "L4_Tibia": STABLE_TIBIA,
 }
+DOF_IDX_NAMES = STABLE_POS.keys()
 
 GROUND_POSE = {
     "R1_Hip": 0.9,
@@ -139,7 +141,7 @@ def main():
     scene.build(n_envs=N_ENVS)
 
     #  Init actuators
-    dof_idx = [robot.get_joint(name).dof_start for name in STABLE_POS.keys()]
+    dof_idx = [robot.get_joint(name).dof_start for name in DOF_IDX_NAMES]
 
     # Gains and torque limits
     num_actuators = len(STABLE_POS)
@@ -167,40 +169,44 @@ def main():
         [list(GROUND_POSE.values()) for _ in range(N_ENVS)],
         device=gs.device,
     )
-    target_pos = stable_pos
     robot.set_dofs_position(
-        position=ground_pos,
+        position=stable_pos,
         dofs_idx_local=dof_idx,
     )
 
-    for i in range(100):
-        robot.control_dofs_position(
-            position=ground_pos,
-            dofs_idx_local=dof_idx,
-        )
+    mode = 0
+    i = 0
+    last_height = float('inf')
+    while True:
+        i += 1
+        # for i in range(300):
+            # if mode == 0:
+            #     pose = ground_pos
+            # else:
+            #     pose = target_pos
+
+            # robot.control_dofs_position(
+            #     position=pose,
+            #     dofs_idx_local=dof_idx,
+            # )
         scene.step()
 
-    mode = 0
-    while True:
-        for i in range(300):
-            if mode == 0:
-                pose = ground_pos
-            else:
-                pose = target_pos
+        if i % 100 == 0:
+            base_pos = robot.get_pos()
+            height = base_pos[:, 2].item()
+            print(f"[{i}] Height: {height}")
+            print_dof_positions(robot, dof_idx)
 
-            robot.control_dofs_position(
-                position=pose,
-                dofs_idx_local=dof_idx,
-            )
-            scene.step()
+            if math.isclose(last_height, height):
+                exit()
+            last_height = height
 
-            if i % 2 == 0:
-                base_pos = robot.get_pos()
-                height = base_pos[:, 2].item()
-                print(f"[{i}] Height: {height}")
-
-        mode = 1 if mode == 0 else 0
-
+def print_dof_positions(robot: RigidEntity, dof_idx: list[int]):
+    pos = robot.get_dofs_position(
+        dofs_idx_local=dof_idx,
+    )[0]
+    for name, dof_pos in zip(DOF_IDX_NAMES, pos):
+        print(f"  {name}: {dof_pos}")
 
 if __name__ == "__main__":
     main()

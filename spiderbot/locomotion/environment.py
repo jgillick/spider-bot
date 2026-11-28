@@ -45,12 +45,6 @@ ENERGY_WEIGHT_START = -2e-05
 ENERGY_WEIGHT_INC = -1e-05
 ENERGY_WEIGHT_MAX = -5e-04
 
-# Base height range. It starts around the default pose height (0.118)
-# and widens with the curriculum, toward the effective standing range.
-HEIGHT_RANGE_START = (0.11, 0.13)
-HEIGHT_RANGE_INC = (-0.005, 0.005)
-HEIGHT_RANGE_LIMIT = (0.10, 0.17)
-
 # Joint groups for the power and actuator logs
 JOINT_GROUPS = {
     "hip": "[RL][1-4]_Hip",
@@ -58,12 +52,11 @@ JOINT_GROUPS = {
     "tibia": "[RL][1-4]_Tibia",
 }
 
-# GIM8108-8 leg motors (see spiderbot/motor/power.py)
-TORQUE_CONSTANT = 1.0  # N·m/A, output side
-PHASE_RESISTANCE = 0.439  # ohm
+# GIM8108-8 leg motors (see spiderbot/motor/power.py), measured with
+# spiderbot/motor/kt_calibration.py
 LEG_MOTOR = MotorSpec(
-    torque_constant=1.0,
-    phase_resistance=0.439,
+    torque_constant=1.016,  # N·m/A, output side
+    phase_resistance=0.35,  # ohm, from bus power, so it includes wiring and drive losses
 )
 SUPPLY_VOLTAGE = 44.4  # V, 12S nominal
 
@@ -180,8 +173,14 @@ class SpiderRobotEnv(BaseSpiderRobotEnv):
                 "L2_Hip": NoisyValue(-0.2, 0.1),
                 "L3_Hip": NoisyValue(0.2, 0.1),
                 "L4_Hip": NoisyValue(0.9, 0.1),
+
+                # Standing
                 "[RL][1-4]_Femur": NoisyValue(-0.4, 0.1),
                 "[RL][1-4]_Tibia": NoisyValue(0.5, 0.1),
+
+                # Sitting
+                # "[RL][1-4]_Femur": NoisyValue(-0.098, 0.1),
+                # "[RL][1-4]_Tibia": NoisyValue(0.4, 0.1),
             },
             kp=NoisyValue(30, 5),
             kv=NoisyValue(2.0, 0.5),
@@ -261,7 +260,7 @@ class SpiderRobotEnv(BaseSpiderRobotEnv):
         )
         self.height_command_manager = CommandManager(
             self,
-            range={"height": HEIGHT_RANGE_START},
+            range={"height": (0.09, 0.17)},
             resample_time_sec=4.0,
         )
 
@@ -342,16 +341,10 @@ class SpiderRobotEnv(BaseSpiderRobotEnv):
                         contact_manager=self.foot_contact_manager,
                     ),
                 },
-                # "leg_angle": {
-                #     "weight": -0.02,
-                #     "fn": self.foot_angle_mdp.reward,
-                # },
-                # "self_contact": {
-                #     "weight": -0.05,
-                #     "fn": rewards.contact_force(
-                #         contact_manager=self.self_contact,
-                #     ),
-                # },
+                "leg_angle": {
+                    "weight": -0.02,
+                    "fn": self.foot_angle_mdp.reward,
+                },
                 "action_rate": {
                     "weight": -0.02,
                     "fn": rewards.action_rate_l2(),
@@ -393,12 +386,12 @@ class SpiderRobotEnv(BaseSpiderRobotEnv):
                         threshold=2.0,
                     ),
                 },
-                "foot_angle": {
-                    "fn": self.foot_angle_mdp.terminate,
-                    "params": {
-                        "angle_threshold": -0.75,
-                    },
-                },
+                # "foot_angle": {
+                #     "fn": self.foot_angle_mdp.terminate,
+                #     "params": {
+                #         "angle_threshold": -0.5,
+                #     },
+                # },
                 "dof_velocity_limit": {
                     "fn": terminations.dof_velocity_limit(
                         unit="rpm",
@@ -602,11 +595,6 @@ class SpiderRobotEnv(BaseSpiderRobotEnv):
             )
             self.vel_command_manager.increment_range(
                 "ang_vel_z", self.velocity_inc, limit=self.max_velocity_z
-            )
-
-            # Widen the height range
-            self.height_command_manager.increment_range(
-                "height", HEIGHT_RANGE_INC, limit=HEIGHT_RANGE_LIMIT
             )
 
             # Start more episodes from a random pose
