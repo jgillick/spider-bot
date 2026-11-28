@@ -11,10 +11,12 @@ to zero after the last one so the arm doesn't jump off the scale. At each step i
 the measured phase current (Iq), bus power and the firmware's own torque estimate, then
 asks you for the scale reading. It then fits:
 
-  - Kt:       real torque per amp of Iq (slope of τ against Iq)
-  - k_w:      bus watts per (N·m)², the coefficient the sim's power model uses
-  - firmware: how far the firmware's torque estimate is from the real torque, and the
-              torque_constant it should have
+  - Kt:       real torque per amp of Iq, fit through zero (τ = Kt·Iq, the same model the
+              firmware uses), so one value goes in both the firmware and the sim
+  - R:        phase resistance from bus power against Iq² (P = 1.5·R·Iq²). This uses only
+              the motor's telemetry, not the scale, so a bad scale reading can't skew it
+  - k_w:      bus watts per (N·m)²
+  - firmware: how far the firmware's torque estimate is from the real torque
 
 Steps are in *commanded* torque, which the firmware converts to current with its own
 torque_constant. If that constant is wrong, the real torque differs: with the firmware at
@@ -97,6 +99,14 @@ def fit_line(x: list[float], y: list[float]) -> LineFit:
     return LineFit(slope, intercept, r2)
 
 
+def fit_through_origin(x: list[float], y: list[float]) -> float:
+    """Least-squares slope of y = slope·x (no intercept)."""
+    sxx = sum(xi * xi for xi in x)
+    if sxx == 0:
+        raise ValueError("x values are all zero")
+    return sum(xi * yi for xi, yi in zip(x, y)) / sxx
+
+
 def step_toward(current: float, target: float, max_delta: float) -> float:
     """Move *current* toward *target* by at most *max_delta*."""
     if abs(target - current) <= max_delta:
@@ -126,27 +136,33 @@ class StepResult:
 
 @dataclass
 class Calibration:
-    kt: LineFit  # τ = kt·Iq + offset
+    kt: float  # τ = kt·Iq, through zero; for both the firmware and the sim
+    kt_fit: LineFit  # τ = slope·Iq + offset, only to judge the scale data
+    copper: LineFit  # P = 1.5·R·Iq² + idle
     power: LineFit  # P = k_w·τ² + idle
     firmware_ratio: float  # real torque / firmware estimate
     firmware_kt: float  # what the firmware currently uses (its estimate / Iq)
-    suggested_firmware_kt: float
+
+    @property
+    def resistance(self) -> float:
+        """Phase resistance in ohms, from bus power (includes wiring and drive losses)."""
+        return self.copper.slope / 1.5
 
 
 def analyze(results: list[StepResult]) -> Calibration:
     iq = [abs(r.iq) for r in results]
     torque = [r.torque for r in results]
-    kt = fit_line(iq, torque)
-    power = fit_line([t * t for t in torque], [r.bus_power for r in results])
+    power = [r.bus_power for r in results]
+    kt = fit_through_origin(iq, torque)
     fw = [abs(r.firmware_torque) for r in results]
-    firmware_ratio = sum(torque) / sum(fw)
     firmware_kt = sum(fw) / sum(iq)
     return Calibration(
         kt=kt,
-        power=power,
-        firmware_ratio=firmware_ratio,
+        kt_fit=fit_line(iq, torque),
+        copper=fit_line([i * i for i in iq], power),
+        power=fit_line([t * t for t in torque], power),
+        firmware_ratio=kt / firmware_kt,
         firmware_kt=firmware_kt,
-        suggested_firmware_kt=firmware_kt * firmware_ratio,
     )
 
 
@@ -171,31 +187,33 @@ def format_report(
             f"{r.commanded:>8.2f}{r.iq:>8.2f}{r.scale_kg:>10.3f}{r.torque:>10.2f}"
             f"{r.firmware_torque:>8.2f}{r.bus_voltage:>7.1f}{r.bus_current:>8.2f}{r.bus_power:>7.1f}"
         )
+    kt = cal.kt
     lines += [
         "",
-        f"Kt (real torque per amp):  {cal.kt.slope:.3f} N·m/A   "
-        f"(offset {cal.kt.intercept:+.2f} N·m, r² {cal.kt.r2:.4f})",
+        f"Kt (real torque per amp):  {kt:.3f} N·m/A   (fit through zero; a free fit gives "
+        f"{cal.kt_fit.slope:.3f} with offset {cal.kt_fit.intercept:+.2f} N·m, r² {cal.kt_fit.r2:.4f})",
+        f"Phase resistance:          {cal.resistance:.3f} Ω   (from bus power vs Iq², no scale; "
+        f"idle {cal.copper.intercept:.1f} W, r² {cal.copper.r2:.4f})",
         f"k_w (bus W per N·m²):      {cal.power.slope:.3f}   "
         f"(idle {cal.power.intercept:.1f} W, r² {cal.power.r2:.4f})",
-        f"Firmware torque_constant:  {cal.firmware_kt:.3f} now -> {cal.suggested_firmware_kt:.3f} "
+        f"Firmware torque_constant:  {cal.firmware_kt:.3f} now "
         f"(real torque is {cal.firmware_ratio:.2f}× what the firmware reports)",
     ]
-    if cal.kt.r2 < 0.99:
+    if cal.kt_fit.r2 < 0.99:
         lines.append(
             "⚠️  The Kt fit is loose (r² < 0.99). Check the arm stays perpendicular, "
             "the scale was tared, and nothing rubs."
         )
-    if abs(cal.kt.intercept) > 0.1 * max(r.torque for r in results):
+    if abs(cal.kt_fit.intercept) > 0.1 * max(r.torque for r in results):
         lines.append(
             "⚠️  Large torque offset. Usually a tare error, friction, or the arm's own weight."
         )
 
-    kt = cal.kt.slope
     current_lim = current_limit_for(torque_limit, kt)
     lines += [
         "",
         "Set on the motor controller (odrivetool, then save_configuration()):",
-        f"  axis0.motor.config.torque_constant = {cal.suggested_firmware_kt:.4f}"
+        f"  axis0.motor.config.torque_constant = {kt:.4f}"
         f"   # was {cal.firmware_kt:.4f}",
         f"  axis0.motor.config.torque_lim      = {torque_limit:.1f}"
         f"      # N·m, the sim's max_force",
@@ -209,15 +227,15 @@ def format_report(
             f"  torque_constant = {kt:.3f}   # was {sim['torque_constant']:.3f}",
         ]
         if "phase_resistance" in sim:
-            predicted = 1.5 * sim["phase_resistance"] / kt**2
+            sim_r = sim["phase_resistance"]
             lines.append(
-                f"  Power model check: phase_resistance {sim['phase_resistance']:.3f} Ω with this Kt "
-                f"predicts {predicted:.3f} W/N·m²; measured {cal.power.slope:.3f}."
+                f"  phase_resistance = {cal.resistance:.3f}   # was {sim_r:.3f}"
+                f"   (measured from bus power, so it includes wiring and drive losses)"
             )
-            if not 0.8 <= cal.power.slope / predicted <= 1.25:
+            if not 0.9 <= cal.resistance / sim_r <= 1.1:
                 lines.append(
-                    "  ⚠️  They differ by more than ~20%. The sim's power numbers will be off by "
-                    "about that much; check phase_resistance (and measure it at room temperature)."
+                    f"  ⚠️  Measured resistance is {cal.resistance / sim_r - 1:+.0%} off the sim's. "
+                    "The sim's copper loss scales with it; update it if this repeats with a cold motor."
                 )
     return "\n".join(lines)
 
