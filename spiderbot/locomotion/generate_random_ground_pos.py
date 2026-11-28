@@ -133,8 +133,13 @@ def sample_joint_positions(sample_range: tuple[torch.Tensor, torch.Tensor]) -> t
 
 
 def legs_collapsed(robot, foot_links_idx: list[int]) -> bool:
-    quats = robot.get_links_quat(links_idx_local=foot_links_idx)
-    return bool((calculate_leg_angles(quats) < MIN_LEG_ANGLE).any().item())
+    angles = calculate_leg_angles(
+        robot.get_links_pos(links_idx_local=foot_links_idx),
+        robot.get_links_quat(links_idx_local=foot_links_idx),
+        robot.get_pos(),
+        robot.get_quat(),
+    )
+    return bool((angles < MIN_LEG_ANGLE).any().item())
 
 
 def too_tilted(robot) -> bool:
