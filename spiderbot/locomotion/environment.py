@@ -7,7 +7,6 @@ from genesis_forge.managers import (
     PositionActionManager,
     RewardManager,
     TerminationManager,
-    CommandManager,
     ContactManager,
     EntityManager,
     ObservationManager,
@@ -22,6 +21,10 @@ from genesis_forge.mdp import reset, rewards, terminations, observations
 
 
 from spiderbot.environment import BaseSpiderRobotEnv, Terrain, EnvMode
+from spiderbot.mdp.commands import (
+    FlatTerrainHeightCommandManager,
+    FlatTerrainAttitudeCommandManager,
+)
 from spiderbot.mdp.foot_angle import FootAngleMdp
 from spiderbot.mdp.friction import randomize_terrain_friction
 from spiderbot.mdp.reset import random_ground_pose
@@ -59,6 +62,9 @@ LEG_MOTOR = MotorSpec(
     phase_resistance=0.35,  # ohm, from bus power, so it includes wiring and drive losses
 )
 SUPPLY_VOLTAGE = 44.4  # V, 12S nominal
+
+# Base height above the terrain in the default standing pose
+STABLE_HEIGHT = 0.118
 
 
 class SpiderRobotEnv(BaseSpiderRobotEnv):
@@ -124,11 +130,11 @@ class SpiderRobotEnv(BaseSpiderRobotEnv):
                     "fn": (
                         reset.randomize_terrain_position(
                             terrain_manager=self.terrain_manager,
-                            height_offset=0.118,
+                            height_offset=STABLE_HEIGHT,
                             subterrain=self.curriculum_terrain,
                         )
                         if self.mode == "train"
-                        else reset.position(position=(0.0, 0.0, 0.118))
+                        else reset.position(position=(0.0, 0.0, STABLE_HEIGHT))
                     ),
                 },
                 # Must come after "position", since it builds on the position and heading.
@@ -258,10 +264,24 @@ class SpiderRobotEnv(BaseSpiderRobotEnv):
             debug_visualizer=True,
             debug_visualizer_cfg={"envs_idx": [0], "ang_arc_offset": 0.15},
         )
-        self.height_command_manager = CommandManager(
+        # Height and attitude are only varied on flat terrain. Elsewhere the robot is
+        # commanded to stand level at the stable height.
+        self.height_command_manager = FlatTerrainHeightCommandManager(
             self,
-            range={"height": (0.09, 0.17)},
+            range={"height": (0.09, 0.18)},
+            default_height=STABLE_HEIGHT,
+            on_flat=self.on_flat_terrain,
             resample_time_sec=4.0,
+        )
+        self.attitude_command_manager = FlatTerrainAttitudeCommandManager(
+            self,
+            range={
+                "pitch": (-0.2, 0.2),
+                "roll": (-0.15, 0.15),
+            },
+            on_flat=self.on_flat_terrain,
+            resample_time_sec=4.0,
+            level_probability=0.3,
         )
 
         ##
@@ -273,12 +293,14 @@ class SpiderRobotEnv(BaseSpiderRobotEnv):
                     "weight": 1.0,
                     "fn": rewards.command_tracking_lin_vel(
                         vel_cmd_manager=self.vel_command_manager,
+                        frame="heading",
                     ),
                 },
                 "cmd_angular_vel": {
                     "weight": 0.5,
                     "fn": rewards.command_tracking_ang_vel(
                         vel_cmd_manager=self.vel_command_manager,
+                        frame="heading",
                     ),
                 },
                 "height": {
@@ -296,13 +318,25 @@ class SpiderRobotEnv(BaseSpiderRobotEnv):
                 #         actuator_manager=self.actuator_manager,
                 #     ),
                 # },
+                "cmd_attitude": {
+                    "weight": 0.5,
+                    "fn": rewards.command_tracking_attitude(
+                        attitude_command=self.attitude_command_manager,
+                        entity_manager=self.robot_manager,
+                    ),
+                },
+                # Penalize the tilt away from the commanded attitude (level when there's
+                # no lean), which still pulls when the robot is far from the command.
                 "flat_orientation": {
                     "weight": -1.5,
-                    "fn": rewards.flat_orientation_l2(),
+                    "fn": rewards.flat_orientation_l2(
+                        attitude_command=self.attitude_command_manager,
+                        entity_manager=self.robot_manager,
+                    ),
                 },
                 "ang_vel_xy_l2": {
                     "weight": -0.05,
-                    "fn": rewards.ang_vel_xy_l2(),
+                    "fn": rewards.ang_vel_xy_l2(frame="heading"),
                 },
                 "foot_air_time": {
                     "weight": 0.5,
@@ -329,11 +363,14 @@ class SpiderRobotEnv(BaseSpiderRobotEnv):
                 },
                 # Stand still when the velocity command is stopped
                 "stand_still": {
-                    "weight": -1.6e-3,
-                    "fn": rewards.dof_velocity_l2(
-                        actuator_manager=self.actuator_manager,
-                    ),
-                    "when": self.vel_command_manager.when_stopped(),
+                    "weight": -0.08,
+                    "fn": self.stand_still_reward,
+                    # "weight": -3e-3,
+                    # "fn": rewards.dof_velocity_l2(
+                    #     actuator_manager=self.actuator_manager,
+                    # ),
+                    # "when": self.vel_command_manager.when_stopped(),
+
                 },
                 "feet_slide": {
                     "weight": -0.1,
@@ -413,6 +450,9 @@ class SpiderRobotEnv(BaseSpiderRobotEnv):
                 },
                 "height_command": {
                     "fn": self.height_command_manager.observation,
+                },
+                "attitude_command": {
+                    "fn": self.attitude_command_manager.observation,
                 },
                 "imu_lin_acc_ang_vel": {
                     "fn": self.imu_observation,
@@ -631,4 +671,45 @@ class SpiderRobotEnv(BaseSpiderRobotEnv):
         """
         if self.terrain_type == "mixed" and self.curriculum_level <= 3:
             return "flat"
-        return None
+        # Pick a subterrain, rather than the whole terrain, so the terrain manager
+        # records which one each environment is on
+        return self.terrain_manager.subterrain_names
+
+    def on_flat_terrain(self, env_ids: torch.Tensor) -> torch.Tensor:
+        """
+        Which of the given environments were placed on the flat subterrain.
+        On mixed terrain, an environment not placed on a subterrain counts as not flat.
+        """
+        if self.terrain_type == "flat":
+            return torch.ones(len(env_ids), dtype=torch.bool, device=gs.device)
+        if self.terrain_type == "rough":
+            return torch.zeros(len(env_ids), dtype=torch.bool, device=gs.device)
+        flat_idx = self.terrain_manager.indices("flat")
+        return torch.isin(self.terrain_manager.env_subterrain[env_ids], flat_idx)
+
+
+    def stand_still_reward(self, env: GenesisEnv) -> torch.Tensor:
+        """Penalize lifted feet and joint motion when commanded to stand still.
+
+        With a zero velocity command the ``feet_air_time`` reward gates itself
+        off, leaving no incentive against marching in place.  This term fills
+        that vacuum: each foot not in firm ground contact costs 1.0, and joint
+        motion adds a smaller pressure (0.02 x sum of squared joint velocities,
+        which puts typical marching-level motion on the same scale as a few
+        lifted feet) so the policy can't satisfy the term by jittering with all
+        feet planted.  Zero for environments with an active velocity command,
+        so it cannot distort the walking gait.
+
+        Should be registered with a negative weight.
+
+        Returns:
+            Per-environment penalty, shape ``(n_envs,)``.
+        """
+        standing = self.vel_command_manager.standing_envs.float()
+        feet_in_air = (
+            (self.foot_contact_manager.contacts.norm(dim=-1) < 1.0).float().sum(dim=-1)
+        )
+        dof_vel_sq = torch.sum(
+            torch.square(self.action_manager.get_dofs_velocity()), dim=-1
+        )
+        return standing * (feet_in_air + 0.02 * dof_vel_sq)
