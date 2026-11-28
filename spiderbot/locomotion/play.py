@@ -110,6 +110,7 @@ def play():
     env.vel_command_manager.use_gamepad(
         gamepad, lin_vel_y_axis=0, lin_vel_x_axis=1, ang_vel_z_axis=2
     )
+    env.height_command_manager.use_gamepad(gamepad, range_axis=3, invert_axis=True)
 
     # Eval
     print("Loading environment...")
