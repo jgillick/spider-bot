@@ -34,7 +34,6 @@ from spiderbot.locomotion.leg_motors import (
 MOTOR_KP = 25.0
 MOTOR_KD = 1.0
 MOTOR_SMOOTHING = 0.3  # EMA alpha: 0=no movement, 1=no smoothing
-MOTOR_DEADBAND = 0.01  # radians — ignore changes smaller than this
 
 parser = argparse.ArgumentParser(add_help=True)
 parser.add_argument(
@@ -169,7 +168,6 @@ def play():
             bus.set_zero_offset(node_id, default_pos[name])
         enable_motors(bus)
         smoothed_positions: dict[str, float | None] = {name: None for name in CAN_ACTUATOR_MAP}
-        sent_positions: dict[str, float | None] = {name: None for name in CAN_ACTUATOR_MAP}
         try:
             with torch.no_grad():
                 while True:
@@ -185,10 +183,9 @@ def play():
                             prev = target
                         smoothed = MOTOR_SMOOTHING * target + (1.0 - MOTOR_SMOOTHING) * prev
                         smoothed_positions[name] = smoothed
-                        last_sent = sent_positions[name]
-                        if last_sent is None or abs(smoothed - last_sent) > MOTOR_DEADBAND:
-                            bus.send_mit_control(node_id, smoothed, kp=MOTOR_KP, kd=MOTOR_KD)
-                            sent_positions[name] = smoothed
+                        # Send every step, even when the target hasn't moved: the
+                        # motor's watchdog idles it if commands stop arriving.
+                        bus.send_mit_control(node_id, smoothed, kp=MOTOR_KP, kd=MOTOR_KD)
 
         except KeyboardInterrupt:
             pass

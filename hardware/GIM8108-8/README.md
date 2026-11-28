@@ -1,4 +1,19 @@
+# USB access (Linux)
+
+Without a udev rule, only root can open the controller over USB and odrivetool or
+`setup_motor` fail with `LIBUSB_ERROR_ACCESS`. Add the rule once per computer:
+
+```sh
+echo 'SUBSYSTEM=="usb", ATTR{idVendor}=="1209", ATTR{idProduct}=="0d[0-9][0-9]", MODE="0666", ENV{ID_MM_DEVICE_IGNORE}="1"' | sudo tee /etc/udev/rules.d/91-odrive.rules
+sudo udevadm control --reload-rules && sudo udevadm trigger
+```
+
+Then unplug and replug the USB cable.
+
 # Setup
+
+The quickest way is `uv run python -m spiderbot.motor.setup_motor --calibrate`, which
+calibrates, sets the node ID, torque constant and limits, and saves.
 
 Before using an actuator, you must calibrate it in odrivetool:
 
