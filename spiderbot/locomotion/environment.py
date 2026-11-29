@@ -182,11 +182,11 @@ class SpiderRobotEnv(BaseSpiderRobotEnv):
 
                 # Standing
                 "[RL][1-4]_Femur": NoisyValue(-0.4, 0.1),
-                "[RL][1-4]_Tibia": NoisyValue(0.5, 0.1),
+                "[RL][1-4]_Tibia": NoisyValue(-0.5, 0.1),
 
                 # Sitting
                 # "[RL][1-4]_Femur": NoisyValue(-0.098, 0.1),
-                # "[RL][1-4]_Tibia": NoisyValue(0.4, 0.1),
+                # "[RL][1-4]_Tibia": NoisyValue(-0.4, 0.1),
             },
             kp=NoisyValue(30, 5),
             kv=NoisyValue(2.0, 0.5),
@@ -677,13 +677,12 @@ class SpiderRobotEnv(BaseSpiderRobotEnv):
 
     def on_flat_terrain(self, env_ids: torch.Tensor) -> torch.Tensor:
         """
-        Which of the given environments were placed on the flat subterrain.
-        On mixed terrain, an environment not placed on a subterrain counts as not flat.
+        Which of the given environments were placed on a flat subterrain.
+        Off the all-flat terrain, an environment not placed on a subterrain counts as not flat.
         """
         if self.terrain_type == "flat":
             return torch.ones(len(env_ids), dtype=torch.bool, device=gs.device)
-        if self.terrain_type == "rough":
-            return torch.zeros(len(env_ids), dtype=torch.bool, device=gs.device)
+        # Every subterrain named "flat" (numbered flat_0, flat_1, ... when there are several)
         flat_idx = self.terrain_manager.indices("flat")
         return torch.isin(self.terrain_manager.env_subterrain[env_ids], flat_idx)
 

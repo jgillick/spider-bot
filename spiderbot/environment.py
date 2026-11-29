@@ -11,7 +11,7 @@ from genesis_forge.managers import (
 THIS_DIR = os.path.dirname(os.path.abspath(__file__))
 SPIDER_XML = os.path.abspath(os.path.join(THIS_DIR, "../model/v2/SpiderBot.xml"))
 
-Terrain = Literal["flat", "rough", "mixed"]
+Terrain = Literal["flat", "mixed"]
 EnvMode = Literal["train", "eval", "play"]
 
 
@@ -74,11 +74,10 @@ class BaseSpiderRobotEnv(ManagedEnvironment):
         )
 
         # Create terrain
-        subterrains = []
-        if terrain_type == "flat" or terrain_type == "mixed":
-            subterrains += [terrain.Flat(name="flat")]
-        if terrain_type == "rough" or terrain_type == "mixed":
+        subterrains = [terrain.Flat(name="flat")]
+        if terrain_type == "mixed":
             subterrains += [
+                terrain.Flat(name="flat"),
                 terrain.RandomUniform(
                     name="rough",
                     min_height=0.0,

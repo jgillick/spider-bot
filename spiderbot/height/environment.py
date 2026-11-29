@@ -81,7 +81,7 @@ class SpiderRobotHeightEnv(BaseSpiderRobotEnv):
                 "L3_Hip": 0.2,
                 "L4_Hip": 0.0,
                 "[RL][1-4]_Femur": -0.4,
-                "[RL][1-4]_Tibia": 0.5,
+                "[RL][1-4]_Tibia": -0.5,
             },
             kp=NoisyValue(30, 5),
             kv=NoisyValue(1.5, 0.5),
