@@ -17,7 +17,10 @@ runner:
       - policy
 
   # Logging
-  logger: tensorboard
+  # logger: tensorboard
+  logger:
+    class_name: WandbLogWriter
+    project_name: Spider
   save_interval: 100 # Check for potential saves every `save_interval` iterations
   experiment_name: spider-bot
   run_name: ""

@@ -221,6 +221,7 @@ secrets.cfg
 .claude/
 logs/
 default_pos.json
+wandb
 
 # Jumping spider experiments
 run_history.json
