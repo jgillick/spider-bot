@@ -1,3 +1,5 @@
+import re
+import glob
 import math
 import torch
 import shutil
@@ -39,7 +41,25 @@ parser.add_argument(
     help="Enable the lidar height sensor.",
 )
 parser.add_argument("-e", "--experiment_name", type=str)
+parser.add_argument(
+    "--resume",
+    action="store_true",
+    default=False,
+    help="Continue the run named by -e from its latest checkpoint. -i is the number of additional iterations.",
+)
 args = parser.parse_args()
+if args.resume and not args.experiment_name:
+    parser.error("--resume requires -e/--experiment_name")
+
+
+def latest_checkpoint(log_path: str) -> str:
+    """
+    Find the model_<iteration>.pt file with the highest iteration in the log directory.
+    """
+    checkpoints = glob.glob(path.join(log_path, "model_*.pt"))
+    if not checkpoints:
+        raise FileNotFoundError(f"No checkpoints found in {log_path}")
+    return max(checkpoints, key=lambda f: int(re.search(r"model_(\d+)\.pt$", f).group(1)))
 
 
 def training_cfg(yaml_path: str, exp_name: str, max_iterations: int, num_envs: int, experiment_name: str):
@@ -86,7 +106,10 @@ def main():
         if args.lidar:
             experiment_name += "_lidar"
     log_path = path.join(log_base_dir, experiment_name)
-    if path.exists(log_path):
+    resume_path = None
+    if args.resume:
+        resume_path = latest_checkpoint(log_path)
+    elif path.exists(log_path):
         shutil.rmtree(log_path)
     makedirs(log_path, exist_ok=True)
     print(f"Logging to: {log_path}")
@@ -95,14 +118,15 @@ def main():
     cfg = training_cfg(args.config, "", args.max_iterations, args.num_envs, experiment_name)
     seed = cfg.get("seed", 1)
 
-    # Save snapshot
-    pickle.dump(
-        {"args": args, "seed": seed, "rsl_rl": cfg},
-        open(path.join(log_path, "cfgs.pkl"), "wb"),
-    )
-    makedirs(path.join(log_path, "code"), exist_ok=True)
-    shutil.copy(path.join(THIS_DIR, "train.py"), path.join(log_path, "code", "train.py"))
-    shutil.copy(path.join(THIS_DIR, "environment.py"), path.join(log_path, "code", "environment.py"))
+    # Save snapshot (a resumed run keeps the snapshot from its original start)
+    if not args.resume:
+        pickle.dump(
+            {"args": args, "seed": seed, "rsl_rl": cfg},
+            open(path.join(log_path, "cfgs.pkl"), "wb"),
+        )
+        makedirs(path.join(log_path, "code"), exist_ok=True)
+        shutil.copy(path.join(THIS_DIR, "train.py"), path.join(log_path, "code", "train.py"))
+        shutil.copy(path.join(THIS_DIR, "environment.py"), path.join(log_path, "code", "environment.py"))
 
     # Create environment
     gs.init(logging_level="warning", backend=backend, performance_mode=True, seed=seed)
@@ -132,6 +156,9 @@ def main():
     print("💪 Training model...")
     runner = OnPolicyRunner(env, cfg, log_path, device=gs.device)
     runner.add_git_repo_to_log('.')
+    if resume_path:
+        print(f"Resuming from: {resume_path}")
+        runner.load(resume_path)
     runner.learn(
         num_learning_iterations=args.max_iterations, init_at_random_ep_len=False
     )
