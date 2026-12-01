@@ -48,6 +48,13 @@ ENERGY_WEIGHT_START = -2e-05
 ENERGY_WEIGHT_INC = -1e-05
 ENERGY_WEIGHT_MAX = -5e-04
 
+# Torque rate penalty, in reward per (N·m per step)^2. Like energy, it starts small and
+# grows with the curriculum: at the full weight from the start, the random early policy
+# pays more to stay alive than to end the episode, so it learns to self-collide instead.
+TORQUE_RATE_WEIGHT_START = -1e-3
+TORQUE_RATE_WEIGHT_INC = -5e-05
+TORQUE_RATE_WEIGHT_MAX = -1.5e-3
+
 # Joint groups for the power and actuator logs
 JOINT_GROUPS = {
     "hip": "[RL][1-4]_Hip",
@@ -188,7 +195,7 @@ class SpiderRobotEnv(BaseSpiderRobotEnv):
                 # "[RL][1-4]_Femur": NoisyValue(-0.098, 0.1),
                 # "[RL][1-4]_Tibia": NoisyValue(-0.4, 0.1),
             },
-            kp=NoisyValue(30, 5),
+            kp=NoisyValue(30, 2),
             kv=NoisyValue(2.0, 0.5),
             max_force=NoisyValue(18.0, 1.0),
             armature=0.0020,
@@ -362,16 +369,25 @@ class SpiderRobotEnv(BaseSpiderRobotEnv):
                     },
                 },
                 # Stand still when the velocity command is stopped
-                "stand_still": {
+                "stopped_feet_down": {
                     "weight": -0.08,
                     "fn": self.stand_still_reward,
-                    # "weight": -3e-3,
-                    # "fn": rewards.dof_velocity_l2(
-                    #     actuator_manager=self.actuator_manager,
-                    # ),
-                    # "when": self.vel_command_manager.when_stopped(),
 
                 },
+                # Stand still when the velocity command is stopped
+                "stopped_dof_vel": {
+                    "weight": -1e-3,
+                    "fn": rewards.dof_velocity_l2(
+                        actuator_manager=self.actuator_manager,
+                    ),
+                    "when": self.vel_command_manager.when_stopped(),
+
+                },
+                # "stopped_action_rate": {
+                #     "weight": -0.05,
+                #     "fn": rewards.action_rate_l2(),
+                #     "when": self.vel_command_manager.when_stopped(),
+                # },
                 "feet_slide": {
                     "weight": -0.1,
                     "fn": rewards.feet_slide(
@@ -390,9 +406,25 @@ class SpiderRobotEnv(BaseSpiderRobotEnv):
                     "weight": -4e-03,
                     "fn": rewards.action_acceleration_l2(),
                 },
+                "torque_rate": {
+                    "weight": TORQUE_RATE_WEIGHT_START,
+                    "fn": rewards.dof_torque_rate(actuator_manager=self.actuator_manager),
+                },
+                "torque_saturation": {
+                    "weight": -1.0,
+                    "fn": rewards.torque_saturation(
+                        actuator_monitor=self.actuator_monitor,
+                    ),
+                },
                 "energy": {
                     "weight": ENERGY_WEIGHT_START,
                     "fn": rewards.electrical_power(power_monitor=self.power_monitor),
+                },
+                # Penalty for ending early (not timeouts), so ending the episode is never the
+                # cheapest way out of the other penalties. Scaled by dt: -5 per termination.
+                "terminated": {
+                    "weight": -250.0,
+                    "fn": rewards.terminated(),
                 },
             },
         )
@@ -499,7 +531,7 @@ class SpiderRobotEnv(BaseSpiderRobotEnv):
                     "scale": 0.1,
                 },
                 "force": {
-                    "fn": lambda env: self.robot.get_dofs_force(),
+                    "fn": lambda env: self.actuator_manager.get_dofs_force(),
                     "scale": 0.1,
                 },
                 "power": {
@@ -541,9 +573,6 @@ class SpiderRobotEnv(BaseSpiderRobotEnv):
         vel_range = cast(VelocityCommandRange, self.vel_command_manager.range)
         extras["episode"]["Curriculum / max_velocity_x"] = vel_range["lin_vel_x"][1]
         extras["episode"]["Curriculum / max_velocity_y"] = vel_range["lin_vel_y"][1]
-        height_range = cast(dict, self.height_command_manager.range)["height"]
-        extras["episode"]["Curriculum / min_height"] = height_range[0]
-        extras["episode"]["Curriculum / max_height"] = height_range[1]
         extras["episode"]["Curriculum / energy_weight"] = self.reward_manager[
             "energy"
         ].weight
@@ -647,6 +676,11 @@ class SpiderRobotEnv(BaseSpiderRobotEnv):
             # Ask for more energy efficiency
             self.reward_manager["energy"].increment_weight(
                 ENERGY_WEIGHT_INC, limit=ENERGY_WEIGHT_MAX
+            )
+
+            # Ask for softer torque changes
+            self.reward_manager["torque_rate"].increment_weight(
+                TORQUE_RATE_WEIGHT_INC, limit=TORQUE_RATE_WEIGHT_MAX
             )
 
             # Increase the gait reward
