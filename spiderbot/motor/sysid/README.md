@@ -20,49 +20,33 @@ Connect the motor controller over USB. The motor must be free to rotate through 
 
 **Warm up the motor.** Run it for 5–10 minutes at operating temperature before collecting data. Cold measurements will be inaccurate.
 
-## Verify Encoder Frame of Reference
+## Encoder Frame of Reference
 
-Run this once per motor/controller combination to confirm the encoder reads rotor-side turns (not output-shaft turns). This affects all velocity-dependent parameters.
-
-Start the sysid CLI and select menu option 1:
-
-```
-python -m hardware.sysid --gear-ratio 8
-```
-
-Then choose option 1 from the menu. Follow the prompt: rotate the output shaft exactly one full revolution, press Enter. Expected result for GIM8108-8:
-
-```
-→ ROTOR-SIDE position: encoder reads 8.00 turns per output shaft revolution.
-  sysid fitting MUST divide vel_estimate by gear_ratio before fitting.
-```
-
-The fitting code already applies this conversion. This step confirms the assumption is correct before trusting the results.
+The encoder reports rotor-side turns. This was verified on the bench for GIM8108-8: one full output-shaft revolution read Δpos = 8.23 turns, matching the 8:1 gear ratio. The fitting code divides `vel_estimate` by `--gear-ratio` to get output-shaft velocity.
 
 ## Run Experiments
 
 ```
-python -m hardware.sysid --gear-ratio 8
+python -m hardware.sysid
 ```
 
 The script connects over USB, initializes torque control mode autonomously, then shows a menu:
 
 ```
 Sysid Menu:
-  1. Verify encoder frame of reference  ← run first
-  2. Rotor inertia (J) + Viscous damping (b)
-  3. Coulomb friction (τ_c)
-  4. Static friction (τ_static)
-  5. Quit
+  1. Rotor inertia (J) + Viscous damping (b)
+  2. Coulomb friction (τ_c)
+  3. Static friction (τ_static)
+  4. Quit
 ```
 
-**Run in order 1 → 2 → 3 → 4.** Run the encoder check once per motor/controller combination; it is not needed on every session thereafter.
+**Run in order 1 → 2 → 3.**
 
 ### Options
 
 | Flag | Default | Description |
 |------|---------|-------------|
-| `--gear-ratio` | required | Rotor turns per output shaft turn (8 for GIM8108-8) |
+| `--gear-ratio` | 8 | Rotor turns per output shaft turn (8 for GIM8108-8) |
 | `--max-torque` | 1.0 N·m | Cap on all torque commands (motor-side). Raise if the motor stalls before motion onset during Coulomb/static experiments |
 | `--trials` | 5 | Trials per experiment per direction. More trials → tighter DR ranges |
 | `--kt` | from firmware | Override the torque constant Kt (N·m/A) read from firmware |
@@ -75,7 +59,7 @@ Sysid Menu:
 The script prints to stdout only. Capture everything with `tee`:
 
 ```
-python -m hardware.sysid --gear-ratio 8 | tee sysid-results.txt
+python -m hardware.sysid | tee sysid-results.txt
 ```
 
 ## Output
@@ -102,10 +86,10 @@ Coulomb Friction (τ_c)
 
 | Experiment | Measured | genesis-forge param | URDF attribute |
 |---|---|---|---|
-| 2 | Rotor inertia J | `armature` | `armature=` |
-| 2 | Viscous damping b | `damping` | `damping=` |
-| 3 | Coulomb friction τ_c | `frictionloss` | `friction=` |
-| 4 | Static friction τ_static | (reference only) | — |
+| 1 | Rotor inertia J | `armature` | `armature=` |
+| 1 | Viscous damping b | `damping` | `damping=` |
+| 2 | Coulomb friction τ_c | `frictionloss` | `friction=` |
+| 3 | Static friction τ_static | (reference only) | — |
 
 Paste the genesis-forge snippets into `spider-bot/environment.py` and the URDF snippets into `model/SpiderBot.urdf`.
 

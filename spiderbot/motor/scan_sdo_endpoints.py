@@ -11,7 +11,7 @@ try:
 except ImportError:
     list_ports = None
 
-from simple_can import SimpleCanController
+from .simple_can import SimpleCanController
 
 # Configuration
 BITRATE = 500000

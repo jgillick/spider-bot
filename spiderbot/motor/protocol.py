@@ -38,6 +38,8 @@ HEARTBEAT_TIMEOUT = 0.5
 # GIM8108-8
 ENCODER_OFFSET_ENDPOINT_ID = 386
 ENCODER_POSITION_ESTIMATE_ID = 372
+FET_TEMPERATURE_ENDPOINT_ID = 204  # axis0.motor.fet_thermistor.temperature
+MOTOR_TEMPERATURE_ENDPOINT_ID = 208  # axis0.motor.motor_thermistor.temperature
 
 
 class AxisState(IntEnum):
@@ -104,7 +106,7 @@ class CANCommand(IntEnum):
     SET_TRAJ_ACCEL_LIMITS = 0x012
     SET_TRAJ_INERTIA = 0x013
     GET_IQ = 0x014
-    GET_TEMPERATURE = 0x015
+    GET_SENSORLESS_ESTIMATES = 0x015  # Get_Temperature in ODrive 0.6, not on this 0.5.x firmware
     REBOOT = 0x016
     GET_BUS_VOLTAGE_CURRENT = 0x017
     CLEAR_ERRORS = 0x018

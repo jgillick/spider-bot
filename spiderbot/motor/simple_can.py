@@ -333,8 +333,14 @@ class SimpleCanController:
             kd:       Velocity/damping gain        (range 0 … 5)
             torque:   Feed-forward torque in Nm    (range -50 … 50)
         """
+        # Refuse, don't clamp: a clamped target is somewhere the caller never asked for,
+        # and the motor drives there at full kp (e.g. after many turns on the bench)
+        if not MIT_POS_MIN <= position <= MIT_POS_MAX:
+            raise ValueError(
+                f"MIT target {position:.3f} rad (encoder frame) is outside the protocol's "
+                f"{MIT_POS_MIN:g}..{MIT_POS_MAX:g} rad. Power-cycle the motor to reset its turn count."
+            )
         # Clamp to valid ranges
-        position = max(MIT_POS_MIN, min(MIT_POS_MAX, position))
         velocity = max(MIT_VEL_MIN, min(MIT_VEL_MAX, velocity))
         kp = max(MIT_KP_MIN, min(MIT_KP_MAX, kp))
         kd = max(MIT_KD_MIN, min(MIT_KD_MAX, kd))

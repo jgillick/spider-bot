@@ -73,7 +73,11 @@ class RampTrial:
 
 
 def _vel_to_rad_s(vel_estimate: float, gear_ratio: float) -> float:
-    """Convert rotor-side encoder velocity (turns/s) to output-shaft rad/s."""
+    """Convert rotor-side encoder velocity (turns/s) to output-shaft rad/s.
+
+    The encoder reports rotor-side turns. Verified on the bench with GIM8108-8:
+    one output-shaft revolution read Δpos = 8.23 turns, matching gear ratio 8.
+    """
     if gear_ratio == 0:
         raise ValueError("gear_ratio must be non-zero")
     return vel_estimate * TWO_PI / gear_ratio

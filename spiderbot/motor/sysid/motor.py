@@ -168,56 +168,6 @@ def cleanup(axis) -> None:
         pass
 
 
-def verify_encoder_frame(axis, gear_ratio: float) -> None:
-    """
-    Interactive encoder frame-of-reference check.
-
-    Prompts the user to rotate the output shaft one full revolution, then
-    reports whether pos_estimate is rotor-side or output-shaft-side.
-    The motor should be in torque control with input_torque=0 (freewheeling).
-    """
-    print()
-    print("Encoder frame-of-reference check")
-    print("─" * 40)
-    print("With input_torque=0 the motor is freewheeling — rotate it freely.")
-    print()
-    print("  1. Note the current output shaft position.")
-    print("  2. Rotate the output shaft exactly ONE full revolution (360°).")
-    print("  3. Press Enter when done.")
-    print()
-
-    pos_before = float(axis.encoder.pos_estimate)
-
-    try:
-        input("Press Enter after rotating one full output shaft revolution...")
-    except KeyboardInterrupt:
-        print("\nAborted.")
-        return
-
-    pos_after = float(axis.encoder.pos_estimate)
-    delta = abs(pos_after - pos_before)
-
-    print(f"\nΔpos = {delta:.4f} turns (raw encoder units)")
-    print()
-
-    if abs(delta - 1.0) < 0.15:
-        print("→ OUTPUT-SHAFT: encoder reads output-shaft turns.")
-        print("  Velocity is already in joint rad/s after × 2π.")
-        print("  sysid fitting does NOT need to divide by gear ratio.")
-    elif abs(delta - gear_ratio) < gear_ratio * 0.1:
-        print(f"→ ROTOR-SIDE: encoder reads {delta:.2f} turns per output revolution.")
-        print(f"  Matches gear ratio {gear_ratio:.1f}. (This is the expected result.)")
-        print("  sysid fitting divides vel_estimate by gear_ratio — already applied.")
-    else:
-        print(f"→ UNEXPECTED: Δpos={delta:.4f} turns.")
-        print(f"  Expected ~1.0 (output-shaft) or ~{gear_ratio:.1f} (rotor-side).")
-        print(
-            "  Check that exactly one full output revolution was performed and rerun."
-        )
-
-    print()
-
-
 def poll_errors(axis) -> str | None:
     """
     Read axis.error and motor/encoder/controller sub-error registers.
