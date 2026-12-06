@@ -1,0 +1,6 @@
+Designator,Value,Note,MPN
+J9,Pi 40-pin socket 13.5 mm,trim pins flush after soldering,"SparkFun PRT-16764 (2x20 female, 13.5 mm body) for a 16 mm stack"
+J1,BATT 12S (36-50.4 V),pin 1 = +,JST B2B-XH-A
+J7,Motor enable loop,"in series with E-stop contact 1, across anti-spark button input",JST B2B-PH-K-S
+U1,Pololu D42V55F5,"mount on 2x6 male header, component side up",Pololu #5571 D42V55F5
+C30,33uF 100V,input damping: ESR tames hot-plug ringing; hand-solder,"33uF 100V aluminium electrolytic, 8 mm dia, 3.5 mm pitch (e.g. Panasonic EEU-FC2A330 or similar)"

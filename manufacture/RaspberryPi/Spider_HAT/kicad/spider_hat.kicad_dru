@@ -1,0 +1,8 @@
+(version 1)
+(rule "isolation barrier"
+  (constraint clearance (min 1.0mm))
+  (condition "A.NetClass == 'ISO' && B.NetClass != 'ISO' && B.Type != 'Hole'"))
+(rule "isolated copper clear of the grounded standoffs"
+  (layer outer)
+  (constraint hole_clearance (min 2.6mm))
+  (condition "A.Pad_Type == 'NPTH, mechanical' && B.NetClass == 'ISO'"))
