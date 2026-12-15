@@ -1,0 +1,5 @@
+Designator,Value,Qty per board,MPN,LCSC Part #,Note
+J1,POWER IN,1,"16 AWG silicone pigtail, red + / black -, Amass XT30U-M plug on the far end",,solder through the holes; tie the pigtail to the bracket close to the board
+J2,ACTUATOR M1,1,"Amass XT30PW(2+2)-M.G.B (right angle, male)",C19268030,power + CAN to one actuator
+J3,ACTUATOR M2,1,"Amass XT30PW(2+2)-M.G.B (right angle, male)",C19268030,power + CAN to one actuator
+J4,ACTUATOR M3,1,"Amass XT30PW(2+2)-M.G.B (right angle, male)",C19268030,power + CAN to one actuator

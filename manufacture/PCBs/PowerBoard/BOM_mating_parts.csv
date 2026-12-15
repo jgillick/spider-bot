@@ -1,0 +1,17 @@
+Item,Qty,Part,Where
+Leg fuses,8,"Littelfuse Low Profile MINI 58 V 10 A, 0891010.NXS",plus spares; do not fit anything larger than 10 A (.NXS is the bulk code; DigiKey sells singles). Ordinary 32 V blade fuses also fit the holder and must not be used
+Pi fuse,1,"Littelfuse Low Profile MINI 58 V 2 A, 0891002.NXS",plus spares
+Main fuse,1,"Littelfuse MAXI 58 V Slo-Blo 25 A, 0999025.ZXN",between the pack and J9. Sized to the regen clamp (ODrive: 20 A forward in free air); the board copper is good for 40 A
+Main fuse holder,1,NOT CHOSEN: inline MAXI holder with a stated rating of 58 V DC or more,Littelfuse's own inline MAXI holders are 32 V parts; alternatively a bolt-down 58 V fuse and holder
+Leg cable plugs,8,"Amass XT30U-M (male, cable type)",on the PowerBoard end of each leg feed. Use 16 AWG silicone wire: it is what the XT30 cups are made for (Amass lists 20 A for 16 AWG) and it fits the leg board pigtail holes
+Pack connector,1,"Amass XT90 male, on the J9 pigtail",mates with the pack's female XT90-S. This is the only connector in the trunk
+J10 and J11 leads,2,no connector: solder or crimp-splice straight to the anti-spark switch and the regen clamp,"a connector here could accept the pack or a leg cable and bypass the switch and E-stop. If J11 must unplug, use an XT60 (not an XT30, which a leg cable fits), never an XT90"
+Pi switch plug,1,JST VHR-2N housing + 2 x SVH-21T-P1.1 contacts,"J12, 18-22 AWG"
+Pi feed plug,2,JST XHP-2 housing + 2 x SXH-001T-P0.6 contacts each,"J13 to HAT J1, 22 AWG, pin to pin"
+Pi main switch,1,NOT CHOSEN: guarded toggle rated 60 V DC or more at 2 A,in series with the Pi feed
+Anti-spark switch,1,NOT CHOSEN: must switch the positive lead,"candidate: Flipsky Anti Spark Switch Aluminum PCB/CASE V1.0, if confirmed positive-side"
+Regen clamp + brake resistor,1,NOT CHOSEN: ODrive Regen Clamp preferred,between the switch and J11
+Mounting hardware,6,"4 x M3 and 2 x M2.5 (H5, H6) screws, insulating standoffs","M3 head or washer up to 6 mm; M2.5 head up to 4.5 mm, low head, no washer"
+Trunk wire,1,"10 AWG silicone, red and black (8-12 AWG fits the pads)","J9, J10, J11"
+Leg wire,1,"16 AWG silicone, red and black",about 3 m per colour for all eight legs
+Small wire and heat-shrink,1,18-22 AWG; heat-shrink boots for the trunk joints,"J12, J13; cover the BAT+ joints on both faces"
