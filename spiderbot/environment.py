@@ -68,6 +68,7 @@ class BaseSpiderRobotEnv(ManagedEnvironment):
                 enable_self_collision=True,
                 enable_neutral_collision=False,
                 batch_links_info=True,
+                batch_dofs_info=True,
                 multiplier_collision_broad_phase=32,
                 max_collision_pairs=64, # 40 without box subterrain
             ),

@@ -2,10 +2,10 @@
 Motor sysid CLI entry point.
 
 Usage:
-    python -m hardware.sysid --gear-ratio 8
+    python -m hardware.sysid
 
 Or, if installed via pyproject.toml scripts:
-    sysid --gear-ratio 8
+    sysid
 """
 
 from __future__ import annotations
@@ -30,11 +30,10 @@ _WARMUP_MSG = """
 
 _MENU = """
 Sysid Menu:
-  1. Verify encoder frame of reference  ← run first
-  2. Rotor inertia (J) + Viscous damping (b)
-  3. Coulomb friction (τ_c)
-  4. Static friction (τ_static)
-  5. Quit
+  1. Rotor inertia (J) + Viscous damping (b)
+  2. Coulomb friction (τ_c)
+  3. Static friction (τ_static)
+  4. Quit
 """
 
 
@@ -57,9 +56,9 @@ def _build_parser() -> argparse.ArgumentParser:
     p.add_argument(
         "--gear-ratio",
         type=float,
-        required=True,
+        default=8.0,
         metavar="RATIO",
-        help="Gear ratio: rotor turns per output shaft turn (e.g. 8 for 8:1)",
+        help="Gear ratio: rotor turns per output shaft turn (default: 8 for GIM8108-8)",
     )
     p.add_argument(
         "--max-torque",
@@ -209,19 +208,11 @@ def main() -> None:
     while True:
         print(_MENU)
         try:
-            choice = input("Select [1-5]: ").strip()
+            choice = input("Select [1-4]: ").strip()
         except EOFError:
             break
 
         if choice == "1":
-            try:
-                motor.verify_encoder_frame(axis, args.gear_ratio)
-            except Exception as exc:
-                print(f"ERROR: {exc}", file=sys.stderr)
-                motor.cleanup(axis)
-                sys.exit(1)
-
-        elif choice == "2":
             try:
                 print("\nRunning: Rotor inertia (J) + Viscous damping (b)")
                 step_torque = min(0.5, args.max_torque * 0.5)
@@ -245,7 +236,7 @@ def main() -> None:
                 motor.cleanup(axis)
                 sys.exit(1)
 
-        elif choice == "3":
+        elif choice == "2":
             try:
                 print("\nRunning: Coulomb friction (τ_c)")
                 trials = run_coulomb_experiment(
@@ -266,7 +257,7 @@ def main() -> None:
                 motor.cleanup(axis)
                 sys.exit(1)
 
-        elif choice == "4":
+        elif choice == "3":
             try:
                 print("\nRunning: Static friction (τ_static)")
                 trials = run_static_experiment(
@@ -287,11 +278,11 @@ def main() -> None:
                 motor.cleanup(axis)
                 sys.exit(1)
 
-        elif choice == "5" or choice.lower() in ("q", "quit", "exit"):
+        elif choice == "4" or choice.lower() in ("q", "quit", "exit"):
             break
 
         else:
-            print("Invalid choice. Enter 1-5.")
+            print("Invalid choice. Enter 1-4.")
 
     print("\nSession complete. Zeroing torque and idling motor.")
     motor.cleanup(axis)

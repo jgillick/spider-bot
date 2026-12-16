@@ -46,6 +46,8 @@ from .protocol import (
     MIT_TORQUE_MAX,
     HEARTBEAT_TIMEOUT,
     ENCODER_POSITION_ESTIMATE_ID,
+    FET_TEMPERATURE_ENDPOINT_ID,
+    MOTOR_TEMPERATURE_ENDPOINT_ID,
     AxisState,
     ControlMode,
     InputMode,
@@ -58,7 +60,6 @@ _TELEMETRY_FIELDS: dict[int, tuple[str, str]] = {
     CANCommand.GET_BUS_VOLTAGE_CURRENT: ("bus_voltage", "bus_current"),
     CANCommand.GET_IQ: ("iq_setpoint", "iq_measured"),
     CANCommand.GET_TORQUES: ("torque_target", "torque_estimate"),
-    CANCommand.GET_TEMPERATURE: ("fet_temperature", "motor_temperature"),
     CANCommand.GET_POWERS: ("electrical_power", "mechanical_power"),
 }
 
@@ -66,7 +67,6 @@ TELEMETRY_COMMANDS: tuple[CANCommand, ...] = (
     CANCommand.GET_BUS_VOLTAGE_CURRENT,
     CANCommand.GET_IQ,
     CANCommand.GET_TORQUES,
-    CANCommand.GET_TEMPERATURE,
 )
 
 
@@ -271,7 +271,7 @@ class CanMotorController:
                        + kd*(velocity - vel_actual)
                        + torque
 
-        All values are clamped to the protocol's valid ranges.
+        Values other than the position are clamped to the protocol's valid ranges.
 
         Parameters
         ----------
@@ -279,7 +279,8 @@ class CanMotorController:
             Target CAN node.
         position : float
             Target position in radians, relative to the node's zero.  The
-            resulting encoder-frame position is clamped to -12.5 .. 12.5.
+            resulting encoder-frame position must be within -12.5 .. 12.5,
+            or this raises ValueError rather than send a clamped target.
         kp : float
             Position gain (0 .. 500).
         kd : float
@@ -290,7 +291,13 @@ class CanMotorController:
             Feed-forward torque in Nm (-50 .. 50).
         """
         position += self.get_zero_offset(node_id)
-        position = max(MIT_POS_MIN, min(MIT_POS_MAX, position))
+        # Refuse, don't clamp: a clamped target is somewhere the caller never asked for,
+        # and the motor drives there at full kp (e.g. after many turns on the bench)
+        if not MIT_POS_MIN <= position <= MIT_POS_MAX:
+            raise ValueError(
+                f"MIT target {position:.3f} rad (encoder frame) is outside the protocol's "
+                f"{MIT_POS_MIN:g}..{MIT_POS_MAX:g} rad. Power-cycle the motor to reset its turn count."
+            )
         velocity = max(MIT_VEL_MIN, min(MIT_VEL_MAX, velocity))
         kp = max(MIT_KP_MIN, min(MIT_KP_MAX, kp))
         kd = max(MIT_KD_MIN, min(MIT_KD_MAX, kd))
@@ -391,7 +398,8 @@ class CanMotorController:
 
         The replies arrive on the background reader and show up in
         :meth:`get_telemetry`.  Supported: GET_BUS_VOLTAGE_CURRENT, GET_IQ,
-        GET_TORQUES, GET_TEMPERATURE, GET_POWERS.
+        GET_TORQUES, GET_POWERS.  Temperatures are read over SDO with
+        :meth:`read_temperatures`.
         """
         if self._bus is None:
             raise RuntimeError("Bus is not started")
@@ -467,6 +475,21 @@ class CanMotorController:
             * MOTOR_TO_RAD
         )
 
+    def read_temperatures(
+        self, node_id: int, timeout: float = 1.5
+    ) -> tuple[float, float]:
+        """
+        Read the driver board (FET) and motor thermistor temperatures (°C) of
+        *node_id* via SDO.
+
+        The firmware updates these whether or not thermistor protection is
+        enabled in its config.
+        """
+        return (
+            self.read_float_parameter(node_id, FET_TEMPERATURE_ENDPOINT_ID, timeout),
+            self.read_float_parameter(node_id, MOTOR_TEMPERATURE_ENDPOINT_ID, timeout),
+        )
+
     def write_float_parameter(
         self, node_id: int, endpoint_id: int, value: float
     ) -> None:
@@ -504,12 +527,23 @@ class CanMotorController:
                     node.axis_state = AxisState(msg.data[4])
 
                 elif cmd_id == CANCommand.MIT_CONTROL and len(msg.data) >= 6:
+                    # BYTE0=node_id, BYTE1-2=pos(16b), BYTE3+BYTE4[7:4]=vel(12b),
+                    # BYTE4[3:0]+BYTE5=torque(12b)
                     d = msg.data
+                    pos_int = (d[1] << 8) | d[2]
+                    vel_int = (d[3] << 4) | ((d[4] >> 4) & 0xF)
                     t_int = ((d[4] & 0xF) << 8) | d[5]
+                    node.mit_position = (
+                        pos_int * (MIT_POS_MAX - MIT_POS_MIN) / 65535 + MIT_POS_MIN
+                    )
+                    node.mit_velocity = (
+                        vel_int * (MIT_VEL_MAX - MIT_VEL_MIN) / 4095 + MIT_VEL_MIN
+                    )
                     node.mit_torque = (
                         t_int * (MIT_TORQUE_MAX - MIT_TORQUE_MIN) / 4095
                         + MIT_TORQUE_MIN
                     )
+                    node.mit_time = time.monotonic()
 
                 elif (
                     cmd_id == CANCommand.GET_ENCODER_ESTIMATES
@@ -518,6 +552,7 @@ class CanMotorController:
                     node.position, node.velocity = struct.unpack(
                         "<ff", msg.data
                     )
+                    node.encoder_time = time.monotonic()
 
                 elif cmd_id in _TELEMETRY_FIELDS and len(msg.data) >= 8 and not msg.is_remote_frame:
                     first, second = _TELEMETRY_FIELDS[cmd_id]
@@ -552,6 +587,13 @@ class NodeSnapshot:
     mit_torque: float  # Nm, output-shaft side
     last_heartbeat: Optional[float]  # monotonic timestamp, None if never received
     heartbeat_timeout: float = HEARTBEAT_TIMEOUT
+    # Position and velocity from the replies to MIT commands, which arrive once per
+    # command (faster than the cyclic encoder estimates). Position is relative to the
+    # node's zero, like ``position``.
+    mit_position: float = float("nan")  # radians
+    mit_velocity: float = float("nan")  # rad/s
+    mit_time: Optional[float] = None  # monotonic time of the last MIT reply
+    encoder_time: Optional[float] = None  # monotonic time of the last encoder estimate
 
     @property
     def is_connected(self) -> bool:
@@ -575,14 +617,11 @@ class MotorTelemetry:
     iq_measured: float = float("nan")  # A
     torque_target: float = float("nan")  # Nm
     torque_estimate: float = float("nan")  # Nm
-    fet_temperature: float = float("nan")  # °C
-    motor_temperature: float = float("nan")  # °C
     electrical_power: float = float("nan")  # W
     mechanical_power: float = float("nan")  # W
     bus_voltage_time: Optional[float] = None
     iq_setpoint_time: Optional[float] = None
     torque_target_time: Optional[float] = None
-    fet_temperature_time: Optional[float] = None
     electrical_power_time: Optional[float] = None
 
 
@@ -598,6 +637,10 @@ class NodeData:
         self.axis_state = AxisState.UNDEFINED
         self.axis_error = 0
         self.mit_torque = 0.0
+        self.mit_position = float("nan")  # radians, encoder frame
+        self.mit_velocity = float("nan")  # rad/s
+        self.mit_time: Optional[float] = None
+        self.encoder_time: Optional[float] = None
         self.last_heartbeat: Optional[float] = None
 
         # Telemetry replies, keyed by MotorTelemetry field name
@@ -618,4 +661,8 @@ class NodeData:
                 mit_torque=self.mit_torque,
                 last_heartbeat=self.last_heartbeat,
                 heartbeat_timeout=heartbeat_timeout,
+                mit_position=self.mit_position - self.zero_offset * MOTOR_TO_RAD,
+                mit_velocity=self.mit_velocity,
+                mit_time=self.mit_time,
+                encoder_time=self.encoder_time,
             )

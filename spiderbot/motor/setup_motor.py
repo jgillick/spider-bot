@@ -11,6 +11,8 @@ It sets:
     from kt_calibration)
   - torque_lim:      the sim's max_force
   - current_lim:     1.2x what torque_lim needs at that Kt
+  - thermistors:     driver board (FET) and motor protection on, derating current
+                     linearly between the lower and upper limits
   - watchdog:        off, unless --watchdog SECONDS
 
 Then it saves, reboots the controller and reads every value back.
@@ -41,6 +43,9 @@ CONNECT_TIMEOUT = 10.0  # s
 REBOOT_TIMEOUT = 15.0  # s
 MOTOR_CALIBRATION_TIMEOUT = 15.0  # s
 ENCODER_CALIBRATION_TIMEOUT = 120.0  # s; the scan alone is ~21 s, plus lock-in
+# Thermistor derating: full current below the lower limit, none at the upper (°C)
+FET_TEMP_LIMITS = (75.0, 95.0)
+MOTOR_TEMP_LIMITS = (95.0, 110.0)
 
 
 @dataclass
@@ -90,6 +95,12 @@ def build_settings(
         Setting("axis0.motor.config.torque_lim", torque_limit, "N·m, the sim's max_force"),
         Setting("axis0.motor.config.current_lim", round(current_lim, 1),
                 f"A, 1.2x what {torque_limit:g} N·m needs"),
+        Setting("axis0.motor.fet_thermistor.config.enabled", True),
+        Setting("axis0.motor.fet_thermistor.config.temp_limit_lower", FET_TEMP_LIMITS[0], "°C"),
+        Setting("axis0.motor.fet_thermistor.config.temp_limit_upper", FET_TEMP_LIMITS[1], "°C"),
+        Setting("axis0.motor.motor_thermistor.config.enabled", True),
+        Setting("axis0.motor.motor_thermistor.config.temp_limit_lower", MOTOR_TEMP_LIMITS[0], "°C"),
+        Setting("axis0.motor.motor_thermistor.config.temp_limit_upper", MOTOR_TEMP_LIMITS[1], "°C"),
         Setting("axis0.config.enable_watchdog", watchdog is not None),
     ]
     if watchdog is not None:
