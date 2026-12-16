@@ -1,0 +1,30 @@
+Envelope clearances in the SpiderBody.step frame (0.0 = touching or overlapping)
+pcb                    robot x  -157.0.. -111.0  y  -75.0..  75.0  z   -9.6..  -8.0   nearest body part:   2.0 mm
+F1                     robot x  -137.1.. -117.2  y   66.4..  73.2  z   -8.0..   2.5   nearest body part:  12.6 mm
+J1                     robot x  -149.6.. -139.4  y   67.2..  72.4  z   -8.0..   2.5   nearest body part:   9.1 mm
+J1 plug + cable        robot x  -149.6.. -139.4  y   67.2..  72.4  z    2.5..  27.5   nearest body part:   9.1 mm
+F2                     robot x  -137.1.. -117.2  y   56.9..  63.7  z   -8.0..   2.5   nearest body part:   8.3 mm
+J2                     robot x  -149.6.. -139.4  y   57.7..  62.9  z   -8.0..   2.5   nearest body part:   7.6 mm
+J2 plug + cable        robot x  -149.6.. -139.4  y   57.7..  62.9  z    2.5..  27.5   nearest body part:   7.6 mm
+F3                     robot x  -137.1.. -117.2  y   47.4..  54.2  z   -8.0..   2.5   nearest body part:   8.3 mm
+J3                     robot x  -149.6.. -139.4  y   48.2..  53.4  z   -8.0..   2.5   nearest body part:   7.4 mm
+J3 plug + cable        robot x  -149.6.. -139.4  y   48.2..  53.4  z    2.5..  27.5   nearest body part:   7.4 mm
+F4                     robot x  -137.1.. -117.2  y   37.9..  44.7  z   -8.0..   2.5   nearest body part:   8.3 mm
+J4                     robot x  -149.6.. -139.4  y   38.7..  43.9  z   -8.0..   2.5   nearest body part:   8.2 mm
+J4 plug + cable        robot x  -149.6.. -139.4  y   38.7..  43.9  z    2.5..  27.5   nearest body part:   6.8 mm
+F5                     robot x  -137.1.. -117.2  y  -73.2.. -66.4  z   -8.0..   2.5   nearest body part:  12.6 mm
+J5                     robot x  -149.6.. -139.4  y  -72.4.. -67.2  z   -8.0..   2.5   nearest body part:   9.1 mm
+J5 plug + cable        robot x  -149.6.. -139.4  y  -72.4.. -67.2  z    2.5..  27.5   nearest body part:   9.1 mm
+F6                     robot x  -137.1.. -117.2  y  -63.7.. -56.9  z   -8.0..   2.5   nearest body part:   8.3 mm
+J6                     robot x  -149.6.. -139.4  y  -62.9.. -57.7  z   -8.0..   2.5   nearest body part:   7.6 mm
+J6 plug + cable        robot x  -149.6.. -139.4  y  -62.9.. -57.7  z    2.5..  27.5   nearest body part:   7.6 mm
+F7                     robot x  -137.1.. -117.2  y  -54.2.. -47.4  z   -8.0..   2.5   nearest body part:   8.3 mm
+J7                     robot x  -149.6.. -139.4  y  -53.4.. -48.2  z   -8.0..   2.5   nearest body part:   7.4 mm
+J7 plug + cable        robot x  -149.6.. -139.4  y  -53.4.. -48.2  z    2.5..  27.5   nearest body part:   7.4 mm
+F8                     robot x  -137.1.. -117.2  y  -44.7.. -37.9  z   -8.0..   2.5   nearest body part:   8.3 mm
+J8                     robot x  -149.6.. -139.4  y  -43.9.. -38.7  z   -8.0..   2.5   nearest body part:   8.2 mm
+J8 plug + cable        robot x  -149.6.. -139.4  y  -43.9.. -38.7  z    2.5..  27.5   nearest body part:   4.7 mm
+F9                     robot x  -155.8.. -136.0  y   18.8..  25.6  z   -8.0..   2.5   nearest body part:   8.3 mm
+J12                    robot x  -156.4.. -147.7  y  -17.0..  -9.0  z   -8.0..   8.0   nearest body part:   5.0 mm
+J13                    robot x  -155.4.. -149.6  y  -27.0.. -19.5  z   -8.0..   3.0   nearest body part:   8.0 mm
+solder tails           robot x  -156.0.. -112.0  y  -74.0..  74.0  z  -13.6..  -9.6   nearest body part:   3.0 mm

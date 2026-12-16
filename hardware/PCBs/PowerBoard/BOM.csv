@@ -1,0 +1,10 @@
+Designators,Qty,Value,Footprint,Part,LCSC Part #
+F1 F2 F3 F4 F5 F6 F7 F8 F9,9,fuse holder,Fuseholder_Blade_Keystone_3557-2,"Keystone 3557-2 fuse holder (2 in 1, vertical, black)",
+J1 J2 J3 J4 J5 J6 J7 J8,8,LEG,AMASS_XT30UPB-F_1x02_P5.0mm_Vertical,"Amass XT30UPB-F30.G.Y (female, vertical PCB mount, 3.0 mm tails), 15 A 500 V",C108769
+J9,1,BATTERY IN,WirePads_8AWG_2x_18.5_0,8-12 AWG silicone pigtail to an XT90,
+J10,1,TO ANTI-SPARK SWITCH,WirePads_8AWG_2x_18.5_0,8-12 AWG silicone pigtail,
+J11,1,BUS IN,WirePads_8AWG_2x_-18.5_0,8-12 AWG silicone pigtail,
+J12,1,PI SWITCH,JST_VH_B2P-VH-B_1x02_P3.96mm_Vertical,"JST B2P-VH-B (VH, 3.96 mm, 250 V 10 A)",
+J13,1,PI FEED,JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,"JST B2B-XH-A (XH, 2.5 mm, 250 V 3 A)",
+R1,1,47k,R_1206_3216Metric,"UNI-ROYAL 1206W4F4702T5E, 47 k 1% 250 mW 200 V",C25833
+D1,1,green,LED_0603_1608Metric,any green 0603 LED (e.g. Everlight 19-217/GHC-YR1S2/3T),C72043

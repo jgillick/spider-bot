@@ -20,6 +20,7 @@ dependencies = [
     "tensorboard>=2.20.0",
     "torch>=2.10.0",
     "wandb>=0.31.2",
+    "packages",
 ]
 
 [tool.uv]

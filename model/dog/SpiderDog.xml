@@ -1,0 +1,747 @@
+<mujoco model="SpiderDog">
+  <compiler angle="radian" />
+  <default>
+    <mesh scale="0.001 0.001 0.001" />
+    <geom contype="0" conaffinity="0" group="2" />
+    <default class="collision">
+      <geom contype="1" conaffinity="1" group="3" pos="0 0 0" mass="0.0" />
+    </default>
+  </default>
+  <custom>
+    <numeric name="ground_offset" data="0.10502" />
+  </custom>
+  <asset>
+    <mesh name="Body_visual" file="meshes/Body/visual.stl" />
+    <mesh name="Femur_visual" file="meshes/Femur/visual.stl" />
+    <mesh name="Femur_collision00" file="meshes/Femur/collision00.stl" />
+    <mesh name="Motor_visual" file="meshes/Motor/visual.stl" />
+    <mesh name="Motor_collision00" file="meshes/Motor/collision00.stl" />
+    <mesh name="KneeBearingHolder_visual" file="meshes/KneeBearingHolder/visual.stl" />
+    <mesh name="MotorPulley_visual" file="meshes/MotorPulley/visual.stl" />
+    <mesh name="Tibia_visual" file="meshes/Tibia/visual.stl" />
+    <mesh name="Tibia_collision00" file="meshes/Tibia/collision00.stl" />
+    <mesh name="91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_visual" file="meshes/91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw/visual.stl" />
+    <mesh name="KneePulley_visual" file="meshes/KneePulley/visual.stl" />
+    <mesh name="Foot_visual" file="meshes/Foot/visual.stl" />
+    <mesh name="Foot_collision00" file="meshes/Foot/collision00.stl" />
+    <mesh name="TibiaBearingTrack_visual" file="meshes/TibiaBearingTrack/visual.stl" />
+    <mesh name="TibiaBearingTrack_collision00" file="meshes/TibiaBearingTrack/collision00.stl" />
+    <mesh name="TibiaBearingTrack_collision01" file="meshes/TibiaBearingTrack/collision01.stl" />
+    <mesh name="TibiaBearingTrack_collision02" file="meshes/TibiaBearingTrack/collision02.stl" />
+    <mesh name="TibiaBearingTrack_collision03" file="meshes/TibiaBearingTrack/collision03.stl" />
+    <mesh name="TibiaMotorSpacer_visual" file="meshes/TibiaMotorSpacer/visual.stl" />
+    <mesh name="CenterScrewMount_visual" file="meshes/CenterScrewMount/visual.stl" />
+    <mesh name="Hip_visual" file="meshes/Hip/visual.stl" />
+    <mesh name="Hip_collision00" file="meshes/Hip/collision00.stl" />
+    <mesh name="Hip_collision01" file="meshes/Hip/collision01.stl" />
+    <mesh name="TopBearingArm_visual" file="meshes/TopBearingArm/visual.stl" />
+    <mesh name="MainClamp_visual" file="meshes/MainClamp/visual.stl" />
+    <mesh name="TopPlate_visual" file="meshes/TopPlate/visual.stl" />
+    <mesh name="TopPlate_collision00" file="meshes/TopPlate/collision00.stl" />
+    <mesh name="95185A620_Zinc-Plated Steel Press-Fit Nut for Sheet Metal_visual" file="meshes/95185A620_Zinc-Plated Steel Press-Fit Nut for Sheet Metal/visual.stl" />
+    <mesh name="90323A463_18-8 Stainless Steel Low-Profile Precision Shoulder Screw_visual" file="meshes/90323A463_18-8 Stainless Steel Low-Profile Precision Shoulder Screw/visual.stl" />
+    <mesh name="91437A181_18-8 Stainless Steel Shims_visual" file="meshes/91437A181_18-8 Stainless Steel Shims/visual.stl" />
+    <mesh name="6661K11_Steel Ball Bearing_visual" file="meshes/6661K11_Steel Ball Bearing/visual.stl" />
+    <mesh name="97763A422_18-8 Stainless Steel Button Head Hex Drive Screws_visual" file="meshes/97763A422_18-8 Stainless Steel Button Head Hex Drive Screws/visual.stl" />
+    <mesh name="CenterRearBracket_visual" file="meshes/CenterRearBracket/visual.stl" />
+    <mesh name="CenterRearBracket_collision00" file="meshes/CenterRearBracket/collision00.stl" />
+    <mesh name="CenterRearBracket_collision01" file="meshes/CenterRearBracket/collision01.stl" />
+    <mesh name="CenterFrontBracket_visual" file="meshes/CenterFrontBracket/visual.stl" />
+    <mesh name="CenterFrontBracket_collision00" file="meshes/CenterFrontBracket/collision00.stl" />
+    <mesh name="Rods_visual" file="meshes/Rods/visual.stl" />
+    <mesh name="BodyCrossConnector_visual" file="meshes/BodyCrossConnector/visual.stl" />
+    <mesh name="TopClamp_visual" file="meshes/TopClamp/visual.stl" />
+    <mesh name="TopRods_visual" file="meshes/TopRods/visual.stl" />
+    <mesh name="Battery_visual" file="meshes/Battery/visual.stl" />
+    <mesh name="BatteryCover_visual" file="meshes/BatteryCover/visual.stl" />
+    <mesh name="LeftFront_visual" file="meshes/LeftFront/visual.stl" />
+    <mesh name="LeftFront_collision00" file="meshes/LeftFront/collision00.stl" />
+    <mesh name="RightRear_visual" file="meshes/RightRear/visual.stl" />
+    <mesh name="RightRear_collision00" file="meshes/RightRear/collision00.stl" />
+    <mesh name="Tail_visual" file="meshes/Tail/visual.stl" />
+    <mesh name="Tail_collision00" file="meshes/Tail/collision00.stl" />
+    <mesh name="LeftRear_visual" file="meshes/LeftRear/visual.stl" />
+    <mesh name="LeftRear_collision00" file="meshes/LeftRear/collision00.stl" />
+    <mesh name="RightFront_visual" file="meshes/RightFront/visual.stl" />
+    <mesh name="RightFront_collision00" file="meshes/RightFront/collision00.stl" />
+    <mesh name="Head_visual" file="meshes/Head/visual.stl" />
+    <mesh name="Head_collision00" file="meshes/Head/collision00.stl" />
+    <mesh name="Head_collision01" file="meshes/Head/collision01.stl" />
+    <mesh name="Eyes_visual" file="meshes/Eyes/visual.stl" />
+    <mesh name="IMUPlatform_visual" file="meshes/IMUPlatform/visual.stl" />
+    <mesh name="IMUCircuitBoard_visual" file="meshes/IMUCircuitBoard/visual.stl" />
+    <mesh name="IMU_visual" file="meshes/IMU/visual.stl" />
+    <mesh name="PowerTray_visual" file="meshes/PowerTray/visual.stl" />
+    <mesh name="spider_powerboard-unsaved-export-apkbnz_PCB_visual" file="meshes/spider_powerboard-unsaved-export-apkbnz_PCB/visual.stl" />
+    <mesh name="Full_visual" file="meshes/Full/visual.stl" />
+    <mesh name="Full_collision00" file="meshes/Full/collision00.stl" />
+    <material name="Body_mat" rgba="0.0980 0.0980 0.0980 1.0000" roughness="0.0775" />
+    <material name="Femur_mat" rgba="0.5373 0.5373 0.5373 1.0000" roughness="0.1225" />
+    <material name="Motor_mat" rgba="0.0980 0.0980 0.0980 1.0000" roughness="0.0775" />
+    <material name="KneeBearingHolder_mat" rgba="0.2471 0.2471 0.2471 1.0000" roughness="0.2600" />
+    <material name="MotorPulley_mat" rgba="0.6275 0.6275 0.6275 1.0000" roughness="0.2646" />
+    <material name="Tibia_mat" rgba="0.5373 0.5373 0.5373 1.0000" roughness="0.1225" />
+    <material name="91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_mat" rgba="0.6275 0.6275 0.6275 1.0000" roughness="0.2646" />
+    <material name="KneePulley_mat" rgba="0.2471 0.2471 0.2471 1.0000" roughness="0.2600" />
+    <material name="Foot_mat" rgba="0.5804 0.0667 0.0000 1.0000" roughness="0.9500" />
+    <material name="TibiaBearingTrack_mat" rgba="0.2471 0.2471 0.2471 1.0000" roughness="0.2600" />
+    <material name="TibiaMotorSpacer_mat" rgba="0.6275 0.6275 0.6275 1.0000" roughness="0.2646" />
+    <material name="CenterScrewMount_mat" rgba="0.1294 0.1294 0.1294 1.0000" roughness="0.2600" />
+    <material name="Hip_mat" rgba="0.9608 0.9608 0.9647 1.0000" roughness="0.2646" />
+    <material name="TopBearingArm_mat" rgba="0.2471 0.2471 0.2471 1.0000" roughness="0.2600" />
+    <material name="MainClamp_mat" rgba="0.2471 0.2471 0.2471 1.0000" roughness="0.2600" />
+    <material name="TopPlate_mat" rgba="0.6275 0.6275 0.6275 1.0000" roughness="0.2646" />
+    <material name="95185A620_Zinc-Plated Steel Press-Fit Nut for Sheet Metal_mat" rgba="0.7529 0.7529 0.7529 1.0000" roughness="0.2000" />
+    <material name="90323A463_18-8 Stainless Steel Low-Profile Precision Shoulder Screw_mat" rgba="0.7529 0.7529 0.7529 1.0000" roughness="0.2000" />
+    <material name="91437A181_18-8 Stainless Steel Shims_mat" rgba="0.7529 0.7529 0.7529 1.0000" roughness="0.2000" />
+    <material name="6661K11_Steel Ball Bearing_mat" rgba="0.7529 0.7529 0.7529 1.0000" roughness="0.2000" />
+    <material name="97763A422_18-8 Stainless Steel Button Head Hex Drive Screws_mat" rgba="0.7529 0.7529 0.7529 1.0000" roughness="0.2000" />
+    <material name="CenterRearBracket_mat" rgba="0.2471 0.2471 0.2471 1.0000" roughness="0.2600" />
+    <material name="CenterFrontBracket_mat" rgba="0.2471 0.2471 0.2471 1.0000" roughness="0.2600" />
+    <material name="Rods_mat" rgba="0.0980 0.0980 0.0980 1.0000" roughness="0.0775" />
+    <material name="BodyCrossConnector_mat" rgba="0.2471 0.2471 0.2471 1.0000" roughness="0.2600" />
+    <material name="TopClamp_mat" rgba="0.2471 0.2471 0.2471 1.0000" roughness="0.2600" />
+    <material name="TopRods_mat" rgba="0.0980 0.0980 0.0980 1.0000" roughness="0.0775" />
+    <material name="Battery_mat" rgba="0.1294 0.1294 0.1294 1.0000" roughness="0.2600" />
+    <material name="BatteryCover_mat" rgba="0.0980 0.0980 0.0980 1.0000" roughness="0.0775" />
+    <material name="LeftFront_mat" rgba="0.0980 0.0980 0.0980 1.0000" roughness="0.0775" />
+    <material name="RightRear_mat" rgba="0.0980 0.0980 0.0980 1.0000" roughness="0.0775" />
+    <material name="Tail_mat" rgba="0.0980 0.0980 0.0980 1.0000" roughness="0.0775" />
+    <material name="LeftRear_mat" rgba="0.0980 0.0980 0.0980 1.0000" roughness="0.0775" />
+    <material name="RightFront_mat" rgba="0.0980 0.0980 0.0980 1.0000" roughness="0.0775" />
+    <material name="Head_mat" rgba="0.2471 0.2471 0.2471 1.0000" roughness="0.2600" />
+    <material name="Eyes_mat" rgba="0.7686 0.2078 0.1529 1.0000" roughness="0.7071" />
+    <material name="IMUPlatform_mat" rgba="0.2471 0.2471 0.2471 1.0000" roughness="0.2600" />
+    <material name="IMUCircuitBoard_mat" rgba="0.2667 0.4667 0.4000 1.0000" roughness="0.2000" />
+    <material name="IMU_mat" rgba="0.2471 0.2471 0.2471 1.0000" roughness="0.2600" />
+    <material name="PowerTray_mat" rgba="0.6275 0.6275 0.6275 1.0000" roughness="0.2646" />
+    <material name="spider_powerboard-unsaved-export-apkbnz_PCB_mat" rgba="0.3137 0.4863 0.4118 1.0000" roughness="0.2000" />
+    <material name="Full_mat" rgba="0.9608 0.9608 0.9647 1.0000" roughness="0.2646" />
+  </asset>
+  <worldbody>
+    <body name="TopClamp-1" pos="0.00020786347265149276 0.00021865389488510801 -1.0458300891968975e-15" quat="0.9999993871500047 9.32118625873407e-16 1.0450512450173755e-18 -0.0011071131900001559">
+      <freejoint />
+      <geom mesh="TopClamp_visual" name="TopClamp-1_TopClamp_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="TopClamp_mat" />
+      <inertial mass="0.0327152280129467" pos="0.06999464175879742 -0.09974364091584574 0.023129570988626568" fullinertia="2.928907463544206e-06 1.312035927847749e-05 1.2644878551877322e-05 -1.6899997823247285e-09 -1.8966360215670416e-10 -1.399079319023291e-07" />
+      <body name="TopRods" pos="-0.00020737881416970215 -0.00021911361537963327 1.0462377067473571e-15" quat="0.9999993871500045 -9.321186258734072e-16 -1.045051245017375e-18 0.0011071131900001559">
+        <geom mesh="TopRods_visual" name="TopRods_TopRods_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="TopRods_mat" />
+        <inertial mass="0.016398856896996432" pos="0.000984909449948774 0.00021668631462764485 0.01569999999999617" fullinertia="0.00016658560841856742 5.6993639764719535e-05 0.00022350594447301456 -2.4266306390809764e-07 -3.22931311140702e-21 2.02334995275371e-19" />
+      </body>
+    </body>
+    <body name="Body" pos="0.0 0.0 0.0" quat="1.0 0.0 0.0 0.0">
+      <freejoint />
+      <geom mesh="Body_visual" name="Body_Body_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="Body_mat" />
+      <inertial mass="0.02700400002342546" pos="0.0012267971563809453 0.00036404559692943797 -3.058719004766807e-07" fullinertia="6.296221758750425e-05 0.0011809445374493263 0.0012437860458115787 -3.4184448385360725e-07 2.872184770985977e-10 4.790066568856892e-10" />
+      <body name="R1_MainClamp" pos="0.20771608688276316 -0.18144046972349948 -0.13168027618801464" quat="0.9999993871500045 -6.779113122137469e-20 6.12323024311284e-17 -0.0011071131900001559">
+        <geom mesh="MainClamp_visual" name="R1_MainClamp_MainClamp_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="MainClamp_mat" />
+        <inertial mass="0.04116800954843034" pos="9.546824597798117e-07 0.12765191828596256 0.1327737923091254" fullinertia="2.5524204641740892e-05 4.752067934676028e-05 7.179871074047112e-05 -4.8201958326227074e-08 -3.746619386304236e-11 -5.114731430829217e-09" />
+        <body name="R1_TopPlate" pos="0.0 0.0 0.0" quat="1.0 -1.2037062152420224e-35 6.162975822039155e-33 1.4088911579575866e-19">
+          <geom mesh="TopPlate_visual" name="R1_TopPlate_TopPlate_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="TopPlate_mat" />
+          <geom mesh="TopPlate_collision00" name="R1_TopPlate_TopPlate_collision00_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" class="collision" contype="2" conaffinity="0" />
+          <inertial mass="0.05537159447168183" pos="-1.3288545540704119e-05 0.13422381820535692 0.14078027618800998" fullinertia="2.557130840197821e-05 2.3435446508748576e-05 4.8912254056163174e-05 4.729275636928478e-09 -5.31675771654793e-19 1.2079579072094785e-19" />
+          <body name="CenterFrontBracket" pos="-0.20811732771595629 0.1809800947832137 0.13168027618801462" quat="0.9999993871500047 6.779113122137471e-20 -6.123230243112839e-17 0.001107113190000156">
+            <geom mesh="CenterFrontBracket_visual" name="CenterFrontBracket_CenterFrontBracket_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="CenterFrontBracket_mat" />
+            <geom mesh="CenterFrontBracket_collision00" name="CenterFrontBracket_CenterFrontBracket_collision00_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" class="collision" contype="2" conaffinity="0" />
+            <inertial mass="0.07951967399884358" pos="0.20593740487925746 2.1045416354930138e-11 0.003909981105488557" fullinertia="3.240057894698789e-05 6.912406740277981e-05 6.777556651560218e-05 3.5015008826120395e-13 1.9199624234831323e-06 -2.28413343017009e-14" />
+            <body name="Head" pos="0.0 0.0 0.0" quat="1.0 0.0 0.0 0.0">
+              <geom mesh="Head_visual" name="Head_Head_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="Head_mat" />
+              <geom mesh="Head_collision00" name="Head_Head_collision00_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" class="collision" contype="2" conaffinity="0" />
+              <geom mesh="Head_collision01" name="Head_Head_collision01_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" class="collision" contype="2" conaffinity="0" />
+              <inertial mass="0.23243510441808934" pos="0.199925838247077 -7.988672852727079e-16 0.045610077258138836" fullinertia="0.000639672569967448 0.0004376663688245349 0.0009009596388695057 -2.195573108680489e-18 1.6402342782167664e-05 3.2992659477496303e-18" />
+              <body name="Eyes" pos="2.1104785708274677e-05 -5.703083253516539e-06 -4.110836196771217e-06" quat="1.0 2.0816681711721685e-16 6.938893903907262e-18 1.0408340855860843e-16">
+                <geom mesh="Eyes_visual" name="Eyes_Eyes_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="Eyes_mat" />
+                <inertial mass="0.019126693530221096" pos="0.21831326288086622 5.703083253687054e-06 0.058302926694167076" fullinertia="4.469643549043387e-05 5.447768034870298e-06 4.90737433750416e-05 1.3144780333606668e-19 1.092896980457585e-06 -1.3398414063734334e-19" />
+              </body>
+            </body>
+            <body name="Rods" pos="0.0 0.0 0.0" quat="1.0 0.0 0.0 0.0">
+              <geom mesh="Rods_visual" name="Rods_Rods_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="Rods_mat" />
+              <inertial mass="0.0730954116943944" pos="0.000999999999999741 -2.710633092745802e-17 -0.006010000000000006" fullinertia="1.7045941376397384e-05 0.0015151787561436749 0.0014987322885124362 1.4275869375524565e-20 -1.5775988642611344e-20 -9.683713386721126e-21" />
+            </body>
+          </body>
+          <body name="R1_95185A620_Zinc-Plated-Steel-Press-Fit-Nut-for-Sheet-Metal" pos="-3.1974423109204507e-16 0.12822234157639417 0.1396936095213433" quat="-9.684278906830575e-16 1.0 1.40889115795815e-19 2.2114255647276122e-14">
+            <geom mesh="95185A620_Zinc-Plated Steel Press-Fit Nut for Sheet Metal_visual" name="R1_95185A620_Zinc-Plated-Steel-Press-Fit-Nut-for-Sheet-Metal_95185A620_Zinc-Plated Steel Press-Fit Nut for Sheet Metal_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="95185A620_Zinc-Plated Steel Press-Fit Nut for Sheet Metal_mat" />
+            <inertial mass="0.0007602159243625554" pos="-5.455227465288994e-06 1.3230274344830676e-07 0.0015824150822295634" fullinertia="4.734163387318686e-09 4.735476122857891e-09 8.746473510226323e-09 -1.2927849921640386e-13 -5.448949406655405e-13 -1.321006366321989e-13" />
+          </body>
+          <body name="R1_91437A181_18-8-Stainless-Steel-Shims" pos="-3.552713678800501e-16 0.12822234157639417 0.14316767618800996" quat="1.0 9.684278906830575e-16 6.162975822039155e-33 1.4088911579581798e-19">
+            <geom mesh="91437A181_18-8 Stainless Steel Shims_visual" name="R1_91437A181_18-8-Stainless-Steel-Shims_91437A181_18-8 Stainless Steel Shims_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="91437A181_18-8 Stainless Steel Shims_mat" />
+            <inertial mass="0.0002895701207840154" pos="-6.304324438879329e-13 8.592934616827445e-16 -0.0003936999999999302" fullinertia="2.397550824490251e-09 2.3975514398988636e-09 4.765180078424922e-09 2.262051533834311e-22 1.0535446841345261e-22 1.106984122483446e-22" />
+            <body name="R1_6661K11_Steel-Ball-Bearing" pos="0.0 -8.881784197001253e-18 0.003000000000000007" quat="1.0 -9.860761315262648e-32 0.0 1.4088911579575866e-19">
+              <geom mesh="6661K11_Steel Ball Bearing_visual" name="R1_6661K11_Steel-Ball-Bearing_6661K11_Steel Ball Bearing_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="6661K11_Steel Ball Bearing_mat" />
+              <inertial mass="0.007450912198302509" pos="6.117795323701108e-14 -3.3292226411461345e-17 1.55262247503174e-11" fullinertia="2.0899327279613922e-07 2.0899327188305443e-07 3.757029797665161e-07 -1.6018822483195471e-19 2.4731447380550085e-19 2.346887671524292e-23" />
+              <body name="R1_90323A463_18-8-Stainless-Steel-Low-Profile-Precision-Shoulder-Screw" pos="0.0 1.7763568394002505e-17 0.006000000000000034" quat="1.0 2.7105054312137512e-17 0.0 1.4088911579576034e-19">
+                <geom mesh="90323A463_18-8 Stainless Steel Low-Profile Precision Shoulder Screw_visual" name="R1_90323A463_18-8-Stainless-Steel-Low-Profile-Precision-Shoulder-Screw_90323A463_18-8 Stainless Steel Low-Profile Precision Shoulder Screw_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="90323A463_18-8 Stainless Steel Low-Profile Precision Shoulder Screw_mat" />
+                <inertial mass="0.003960834241107726" pos="-1.9300534759598174e-07 1.0086124650766087e-07 -0.005506903998607906" fullinertia="9.32352463268204e-08 9.323852659980225e-08 3.0835395858918885e-08 1.7837409884393276e-14 7.707322377960976e-13 -7.565711223804331e-13" />
+              </body>
+            </body>
+          </body>
+          <body name="R1_97763A422_18-8-Stainless-Steel-Button-Head-Hex-Drive-Screws" pos="0.01769749588593804 0.08576296523421835 0.13238027618801032" quat="1.0 9.783767612797287e-16 6.162975822039155e-33 1.4088911579581858e-19">
+            <geom mesh="97763A422_18-8 Stainless Steel Button Head Hex Drive Screws_visual" name="R1_97763A422_18-8-Stainless-Steel-Button-Head-Hex-Drive-Screws_97763A422_18-8 Stainless Steel Button Head Hex Drive Screws_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="97763A422_18-8 Stainless Steel Button Head Hex Drive Screws_mat" />
+            <inertial mass="0.0" pos="-0.22581482360189434 0.0952171295489953 -0.0006999999999958647" fullinertia="0.0 0.0 0.0 0.0 0.0 0.0" />
+          </body>
+        </body>
+        <body name="R1_Hip-assembly_Motor" pos="-7.460698725481052e-16 0.12822234157639403 0.07605091485471992" quat="-5.410679340968121e-14 0.7071067811865551 -5.40257969713053e-14 -0.7071067811865398">
+          <geom mesh="Motor_visual" name="R1_Hip-assembly_Motor_Motor_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="Motor_mat" />
+          <geom mesh="Motor_collision00" name="R1_Hip-assembly_Motor_Motor_collision00_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" class="collision" contype="2" conaffinity="0" />
+          <inertial mass="0.4096463210987154" pos="-0.03569820729651782 0.00047016950890322093 -5.891982746483812e-06" fullinertia="0.0004025220023127293 0.00022651206716561118 0.00023297814211205723 1.5369569971651975e-06 -5.1817508723246794e-08 -2.626263518560188e-08" />
+          <body name="R1_Hip" pos="0.013620638666749417 0.10467684708083554 -0.010561410453597979" quat="0.0007836750244969087 0.7071063469192364 -0.0007836750244923422 -0.7071063469192203">
+            <joint type="hinge" name="R1_Hip" axis="-1.148288559847196e-16 -6.597734406312644e-15 1.0" pos="-0.01032936133224735 0.10470044247125591 0.03425000000004461" range="-0.3 1.4" limited="true" />
+            <geom mesh="Hip_visual" name="R1_Hip_Hip_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="Hip_mat" />
+            <geom mesh="Hip_collision00" name="R1_Hip_Hip_collision00_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" class="collision" contype="4" conaffinity="56" />
+            <geom mesh="Hip_collision01" name="R1_Hip_Hip_collision01_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" class="collision" contype="4" conaffinity="56" />
+            <inertial mass="0.06004978866133364" pos="-0.01173785029338184 0.05678154888803917 0.03452890091851359" fullinertia="9.149985054918585e-05 4.211403599348335e-05 6.756720086945861e-05 -1.6848168269873158e-06 4.4312143919123446e-07 -1.3999053703786428e-05" />
+            <body name="R1_TopBearingArm" pos="-0.010441773919063806 -0.023492985793058523 -0.06243027618797082" quat="1.0 3.2988107786551278e-15 4.722301127011693e-17 1.0587911875196932e-22">
+              <geom mesh="TopBearingArm_visual" name="R1_TopBearingArm_TopBearingArm_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="TopBearingArm_mat" />
+              <inertial mass="0.010071933042027475" pos="1.609203202737612e-05 0.1015808012293146 0.1487224978520654" fullinertia="3.531086017266666e-06 1.4506317469739669e-06 4.859837954483107e-06 -4.0544116968291503e-08 -8.490727278384889e-10 1.0572373826181866e-07" />
+            </body>
+            <body name="R1_Femur-assembly_Motor" pos="7.105427357601002e-17 -1.0658141036401502e-16 0.050000000000000294" quat="-6.123233995736693e-17 1.0 -1.108380034989759e-15 -2.9039519461112016e-29">
+              <geom mesh="Motor_visual" name="R1_Femur-assembly_Motor_Motor_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="Motor_mat" />
+              <geom mesh="Motor_collision00" name="R1_Femur-assembly_Motor_Motor_collision00_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" class="collision" contype="4" conaffinity="56" />
+              <inertial mass="0.4096463210987154" pos="-0.03569820729651782 0.00047016950890322467 -5.891982746490463e-06" fullinertia="0.0004025220023127307 0.00022651206716562018 0.00023297814211206366 1.5369569971632612e-06 -5.181750872307838e-08 -2.6262635187012243e-08" />
+              <body name="R1_Femur" pos="3.552713678800501e-17 -1.9539925233402755e-16 0.04999999999999991" quat="-2.609024107869116e-15 0.9999999999999999 -1.08689674375498e-19 1.1903339307591588e-32">
+                <joint type="hinge" name="R1_Femur" axis="-1.0000000000019418 3.413175476775553e-07 -1.148284268732233e-16" pos="-0.020629606468166625 4.6658711365528767e-07 0.050000000000043565" range="-1.570796 0.0" limited="true" />
+                <geom mesh="Femur_visual" name="R1_Femur_Femur_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="Femur_mat" />
+                <geom mesh="Femur_collision00" name="R1_Femur_Femur_collision00_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" class="collision" contype="4" conaffinity="56" />
+                <inertial mass="0.2625613312102709" pos="-0.010506842856503768 0.0010903954621603684 0.05573622384797683" fullinertia="0.0009967009720741556 0.0007531813812867345 0.00026986393315188775 -1.0858043584869647e-07 -3.987496092127936e-07 -2.128365610365601e-05" />
+                <body name="R1_KneeBearingHolder" pos="-0.010613574659002012 -0.023522026587161165 -0.0624302761879711" quat="0.9999993858532673 6.286062813046964e-16 4.5145889257946756e-18 -0.0011082838480557962">
+                  <geom mesh="KneeBearingHolder_visual" name="R1_KneeBearingHolder_KneeBearingHolder_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="KneeBearingHolder_mat" />
+                  <inertial mass="0.03145100487069157" pos="8.16494929028379e-05 0.0236644659978393 0.277592879264248" fullinertia="3.918266382643646e-06 8.464485515641324e-06 8.119195188931432e-06 -3.356791517006789e-08 -2.1607608200424974e-08 7.260949751841339e-08" />
+                </body>
+                <body name="R1_TibiaMotorSpacer" pos="3.552713678800501e-17 0.0 0.0" quat="1.0 0.0 6.162975822039155e-33 1.0587911840678754e-22">
+                  <geom mesh="TibiaMotorSpacer_visual" name="R1_TibiaMotorSpacer_TibiaMotorSpacer_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="TibiaMotorSpacer_mat" />
+                  <inertial mass="0.019276186165043827" pos="0.0011206386667055072 0.00044769616849588985 0.030465747692158356" fullinertia="3.3052283726738435e-05 8.755427749823407e-06 2.430408454672699e-05 7.373790295484499e-20 7.98641636112454e-20 -2.6607846031749774e-07" />
+                  <body name="R1_Tibia-assembly_Motor" pos="-0.024258722666588427 -1.6555645743210335e-14 0.050000047240331816" quat="-2.312096777367268e-16 7.20396108670139e-16 0.38268343236509034 0.9238795325112871">
+                    <geom mesh="Motor_visual" name="R1_Tibia-assembly_Motor_Motor_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="Motor_mat" />
+                    <geom mesh="Motor_collision00" name="R1_Tibia-assembly_Motor_Motor_collision00_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" class="collision" contype="4" conaffinity="56" />
+                    <inertial mass="0.4096463210987154" pos="-0.03569820729651782 0.0004701695089032373 -5.891982746492715e-06" fullinertia="0.0004025220023127319 0.00022651206716562094 0.00023297814211205973 1.5369569971666862e-06 -5.181750872418079e-08 -2.6262635188571336e-08" />
+                    <body name="R1_MotorPulley" pos="-0.007129361333247992 -0.03304157594374694 -0.019714907448652303" quat="3.1387165757079697e-16 2.139491760785075e-15 0.7071067811865591 0.7071067811865583">
+                      <geom mesh="MotorPulley_visual" name="R1_MotorPulley_MotorPulley_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="MotorPulley_mat" />
+                      <inertial mass="0.08827799534918106" pos="0.006863464476076012 0.019714907448616512 0.03304157594370563" fullinertia="1.3695013569533648e-05 8.182915999384349e-06 8.182916000115206e-06 -3.5735147558899194e-18 -5.954823719661809e-18 -9.74305524378728e-17" />
+                    </body>
+                  </body>
+                </body>
+                <body name="R1_Tibia" pos="3.552713678800501e-17 0.0 0.0" quat="1.0 0.0 6.162975822039155e-33 1.0587911840678754e-22">
+                  <joint type="hinge" name="R1_Tibia" axis="1.0000000000019418 -3.413175476775553e-07 1.148284268732233e-16" pos="-0.018629606468172123 4.61904478352502e-07 0.21500000000004355" range="-2.268928 0.20944" limited="true" />
+                  <geom mesh="Tibia_visual" name="R1_Tibia_Tibia_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="Tibia_mat" />
+                  <geom mesh="Tibia_collision00" name="R1_Tibia_Tibia_collision00_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" class="collision" contype="4" conaffinity="56" />
+                  <inertial mass="0.07204696639616184" pos="-0.010129361333294312 -0.044848098855134196 0.13119768648645866" fullinertia="0.0005149405353785737 0.00043368534736972414 8.64906009003046e-05 6.129411071955555e-20 7.288652070003815e-19 -0.00017184764215891606" />
+                  <body name="R1_Foot" pos="3.552713678800501e-17 0.0 0.0" quat="1.0 0.0 6.162975822039155e-33 1.0587911840678754e-22">
+                    <geom mesh="Foot_visual" name="R1_Foot_Foot_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="Foot_mat" />
+                    <geom mesh="Foot_collision00" name="R1_Foot_Foot_collision00_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" class="collision" friction="2.0 0.1 0.01" contype="4" conaffinity="56" />
+                    <inertial mass="0.005848310349379349" pos="-0.010129361333294177 -0.08110000675989372 -0.022412814246315377" fullinertia="4.852143726610031e-07 3.956318414656318e-07 2.053704505259159e-07 -1.937035735281236e-20 1.1915515086065432e-20 8.947152236785306e-10" />
+                  </body>
+                  <body name="R1_KneePulley" pos="-0.015129361333294362 -0.01971490744867147 0.18195842405632348" quat="1.0 -9.860761315262648e-32 8.048094238934067e-20 1.7908852543882205e-15">
+                    <geom mesh="KneePulley_visual" name="R1_KneePulley_KneePulley_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="KneePulley_mat" />
+                    <inertial mass="0.014437027464021155" pos="0.004999999999999924 0.0197148602690613 0.03304157594374402" fullinertia="1.8036170427225752e-06 1.2477470902526164e-06 1.247746416061131e-06 1.8882654566843238e-19 -7.615631432810526e-12 -3.583739599961369e-17" />
+                  </body>
+                  <body name="R1_91223A411_316-Stainless-Steel-Ultra-Low-Profile-Socket-Head-Screw-3" pos="-0.0031293613332944404 -0.005000000000071516 0.22366025403791226" quat="0.7071067811865472 1.2286194010797963e-15 -0.7071067811865493 1.2290417103251963e-15">
+                    <geom mesh="91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_visual" name="R1_91223A411_316-Stainless-Steel-Ultra-Low-Profile-Socket-Head-Screw-3_91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_mat" />
+                    <inertial mass="0.00043315874626906147" pos="1.5538108714352955e-07 -2.620800170087865e-07 0.0016598662458681029" fullinertia="2.4595955712606795e-09 2.459708013493162e-09 9.51037686203649e-10 -4.098952777735219e-14 9.098559183838144e-13 7.929660822261738e-13" />
+                  </body>
+                  <body name="R1_91223A411_316-Stainless-Steel-Ultra-Low-Profile-Socket-Head-Screw-4" pos="-0.0031293613332945116 0.009999999999928448 0.2150000000000678" quat="0.7071067811865472 1.2283127423964588e-15 -0.7071067811865493 1.2295017241487943e-15">
+                    <geom mesh="91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_visual" name="R1_91223A411_316-Stainless-Steel-Ultra-Low-Profile-Socket-Head-Screw-4_91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_mat" />
+                    <inertial mass="0.00043315874626906147" pos="1.553810871435296e-07 -2.6208001700878583e-07 0.0016598662458681029" fullinertia="2.459595571250515e-09 2.4597080134897737e-09 9.51037686200261e-10 -4.098952777735432e-14 9.098559183838142e-13 7.929660839202379e-13" />
+                  </body>
+                  <body name="R1_91223A411_316-Stainless-Steel-Ultra-Low-Profile-Socket-Head-Screw-2" pos="-0.0031293613332944404 -0.005000000000071551 0.20633974596222332" quat="0.7071067811865474 1.2283125926607744e-15 -0.7071067811865496 1.2290414492223785e-15">
+                    <geom mesh="91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_visual" name="R1_91223A411_316-Stainless-Steel-Ultra-Low-Profile-Socket-Head-Screw-2_91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_mat" />
+                    <inertial mass="0.00043315874626906147" pos="1.5538108714352966e-07 -2.6208001700878663e-07 0.001659866245868103" fullinertia="2.4595955712674582e-09 2.4597080134965516e-09 9.510376861968733e-10 -4.098952777735039e-14 9.098559200778805e-13 7.929660856142821e-13" />
+                  </body>
+                  <body name="R1_91223A411_316-Stainless-Steel-Ultra-Low-Profile-Socket-Head-Screw-7" pos="-0.017129361333294426 -0.005000000000071516 0.2236602540379122" quat="0.7071067811865472 -1.2585334349302455e-15 0.7071067811865479 1.3472124163410708e-15">
+                    <geom mesh="91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_visual" name="R1_91223A411_316-Stainless-Steel-Ultra-Low-Profile-Socket-Head-Screw-7_91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_mat" />
+                    <inertial mass="0.00043315874626906147" pos="1.5538108714382943e-07 -2.620800170185544e-07 0.0016598662458680886" fullinertia="2.459595571260667e-09 2.4597080134936006e-09 9.510376861964262e-10 -4.098952433676035e-14 9.098559195684984e-13 7.92966080229081e-13" />
+                  </body>
+                  <body name="R1_91223A411_316-Stainless-Steel-Ultra-Low-Profile-Socket-Head-Screw-6" pos="-0.017129361333294426 -0.005000000000071551 0.20633974596222338" quat="0.7071067811865472 -1.25899342295525e-15 0.7071067811865479 1.347518919099679e-15">
+                    <geom mesh="91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_visual" name="R1_91223A411_316-Stainless-Steel-Ultra-Low-Profile-Socket-Head-Screw-6_91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_mat" />
+                    <inertial mass="0.00043315874626906147" pos="1.553810871438294e-07 -2.6208001701855593e-07 0.0016598662458680886" fullinertia="2.4595955712538916e-09 2.4597080134902133e-09 9.510376861998143e-10 -4.098952603082412e-14 9.098559195684946e-13 7.929660802290655e-13" />
+                  </body>
+                  <body name="R1_91223A411_316-Stainless-Steel-Ultra-Low-Profile-Socket-Head-Screw-5" pos="-0.0171293613332945 0.009999999999928467 0.2150000000000678" quat="0.7071067811865474 -1.2589932732195642e-15 0.7071067811865481 1.3470585748402755e-15">
+                    <geom mesh="91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_visual" name="R1_91223A411_316-Stainless-Steel-Ultra-Low-Profile-Socket-Head-Screw-5_91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_mat" />
+                    <inertial mass="0.00043315874626906147" pos="1.5538108714382945e-07 -2.620800170185553e-07 0.001659866245868089" fullinertia="2.459595571250507e-09 2.459708013496992e-09 9.510376861964266e-10 -4.098952772488823e-14 9.098559178744255e-13 7.929660785350244e-13" />
+                  </body>
+                  <body name="R1_CenterScrewMount" pos="3.552713678800501e-17 0.0 0.0" quat="1.0 0.0 6.162975822039155e-33 1.0587911840678754e-22">
+                    <geom mesh="CenterScrewMount_visual" name="R1_CenterScrewMount_CenterScrewMount_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="CenterScrewMount_mat" />
+                    <inertial mass="0.047739210456597056" pos="-0.010129361333294253 -0.06602309645041779 0.10264791960295455" fullinertia="0.0001570799934667432 0.0001397128136690506 1.814282998678716e-05 -1.6703399298174286e-19 1.491059964713303e-19 -4.199899942456876e-05" />
+                  </body>
+                </body>
+              </body>
+            </body>
+            <body name="R1_TibiaBearingTrack" pos="7.105427357601002e-17 1.0658141036401502e-16 3.6415315207705137e-16" quat="1.0 2.670256447826484e-15 2.6149506412912134e-29 -1.1082713548340453e-15">
+              <geom mesh="TibiaBearingTrack_visual" name="R1_TibiaBearingTrack_TibiaBearingTrack_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="TibiaBearingTrack_mat" />
+              <geom mesh="TibiaBearingTrack_collision00" name="R1_TibiaBearingTrack_TibiaBearingTrack_collision00_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" class="collision" contype="4" conaffinity="56" />
+              <geom mesh="TibiaBearingTrack_collision01" name="R1_TibiaBearingTrack_TibiaBearingTrack_collision01_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" class="collision" contype="4" conaffinity="56" />
+              <geom mesh="TibiaBearingTrack_collision02" name="R1_TibiaBearingTrack_TibiaBearingTrack_collision02_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" class="collision" contype="4" conaffinity="56" />
+              <geom mesh="TibiaBearingTrack_collision03" name="R1_TibiaBearingTrack_TibiaBearingTrack_collision03_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" class="collision" contype="4" conaffinity="56" />
+              <inertial mass="0.019522681045455213" pos="0.011802411813756726 0.0011627707876933646 0.04534476390374137" fullinertia="5.70332317134163e-05 3.051564335012216e-05 2.68403809277585e-05 6.88301173929901e-09 -4.241861276236253e-09 7.292306729196271e-07" />
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="L1_MainClamp" pos="0.208283913117243 0.1814404697234998 -0.13168027618801473" quat="0.001107113190000159 -2.3763956531905888e-14 -2.6309405846782748e-17 0.9999993871500054">
+        <geom mesh="MainClamp_visual" name="L1_MainClamp_MainClamp_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="MainClamp_mat" />
+        <inertial mass="0.04116800954843034" pos="9.546824598083826e-07 0.12765191828596348 0.1327737923091254" fullinertia="2.552420464174656e-05 4.752067934676474e-05 7.179871074046462e-05 -4.820195832638677e-08 -3.746619384929696e-11 -5.11473143085078e-09" />
+        <body name="L1_TopPlate" pos="3.552713678800501e-17 0.0 0.0" quat="1.0 0.0 -1.5777218104420236e-30 1.7102462657046468e-19">
+          <geom mesh="TopPlate_visual" name="L1_TopPlate_TopPlate_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="TopPlate_mat" />
+          <geom mesh="TopPlate_collision00" name="L1_TopPlate_TopPlate_collision00_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" class="collision" contype="2" conaffinity="0" />
+          <inertial mass="0.05537159447168183" pos="-1.3288545540699973e-05 0.13422381820535786 0.14078027618800998" fullinertia="2.5571308401987497e-05 2.3435446508756552e-05 4.89122540561571e-05 4.7292756369313916e-09 -4.99369140295358e-19 -5.1927821582957735e-20" />
+          <body name="L1_95185A620_Zinc-Plated-Steel-Press-Fit-Nut-for-Sheet-Metal" pos="-2.842170943040401e-16 0.12822234157639417 0.1396936095213433" quat="-9.684278906830575e-16 1.0 1.710246265923147e-19 2.2114255647276122e-14">
+            <geom mesh="95185A620_Zinc-Plated Steel Press-Fit Nut for Sheet Metal_visual" name="L1_95185A620_Zinc-Plated-Steel-Press-Fit-Nut-for-Sheet-Metal_95185A620_Zinc-Plated Steel Press-Fit Nut for Sheet Metal_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="95185A620_Zinc-Plated Steel Press-Fit Nut for Sheet Metal_mat" />
+            <inertial mass="0.0007602159243625554" pos="-5.455227465285053e-06 1.3230274344829847e-07 0.0015824150822295623" fullinertia="4.734163387318303e-09 4.735476122857917e-09 8.746473510226323e-09 -1.2927849752142158e-13 -5.448949404753374e-13 -1.3210063663261427e-13" />
+          </body>
+          <body name="L1_91437A181_18-8-Stainless-Steel-Shims" pos="-3.1974423109204507e-16 0.12822234157639417 0.14316767618800996" quat="1.0 9.684278906830575e-16 -1.5777218104420236e-30 1.710246265934783e-19">
+            <geom mesh="91437A181_18-8 Stainless Steel Shims_visual" name="L1_91437A181_18-8-Stainless-Steel-Shims_91437A181_18-8 Stainless Steel Shims_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="91437A181_18-8 Stainless Steel Shims_mat" />
+            <inertial mass="0.0002895701207840154" pos="-6.304137803971906e-13 8.593347869522756e-16 -0.0003936999999999302" fullinertia="2.3975508244901645e-09 2.397551439898879e-09 4.765180078421534e-09 -1.97541592051912e-22 -6.825241749160203e-24 8.398017609284927e-23" />
+            <body name="L1_6661K11_Steel-Ball-Bearing" pos="3.552713678800501e-17 0.0 0.003000000000000007" quat="1.0 -9.860761315262648e-32 -1.5777218104420236e-30 1.7102462657046468e-19">
+              <geom mesh="6661K11_Steel Ball Bearing_visual" name="L1_6661K11_Steel-Ball-Bearing_6661K11_Steel Ball Bearing_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="6661K11_Steel Ball Bearing_mat" />
+              <inertial mass="0.007450912198302509" pos="6.110687947061284e-14 -2.4567794139432788e-17 1.5526224750317402e-11" fullinertia="2.0899327279615417e-07 2.0899327188338122e-07 3.757029797667329e-07 -1.473260527348414e-19 2.3263529294736286e-19 -9.034212639217109e-24" />
+              <body name="L1_90323A463_18-8-Stainless-Steel-Low-Profile-Precision-Shoulder-Screw" pos="3.552713678800501e-17 8.881784197001253e-18 0.00600000000000003" quat="1.0 2.710505431213761e-17 -1.5777218104420236e-30 1.7102462657110878e-19">
+                <geom mesh="90323A463_18-8 Stainless Steel Low-Profile Precision Shoulder Screw_visual" name="L1_90323A463_18-8-Stainless-Steel-Low-Profile-Precision-Shoulder-Screw_90323A463_18-8 Stainless Steel Low-Profile Precision Shoulder Screw_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="90323A463_18-8 Stainless Steel Low-Profile Precision Shoulder Screw_mat" />
+                <inertial mass="0.003960834241107726" pos="-1.9300534761914206e-07 1.0086124650760996e-07 -0.005506903998607906" fullinertia="9.323524632682104e-08 9.323852659983004e-08 3.0835395858918885e-08 1.7837416600582578e-14 7.707322373660644e-13 -7.565711223813869e-13" />
+              </body>
+            </body>
+          </body>
+          <body name="L1_97763A422_18-8-Stainless-Steel-Button-Head-Hex-Drive-Screws" pos="0.01769749588593804 0.08576296523421834 0.13238027618801032" quat="1.0 9.78985573603899e-16 -2.749543634458228e-16 1.7102462659371474e-19">
+            <geom mesh="97763A422_18-8 Stainless Steel Button Head Hex Drive Screws_visual" name="L1_97763A422_18-8-Stainless-Steel-Button-Head-Hex-Drive-Screws_97763A422_18-8 Stainless Steel Button Head Hex Drive Screws_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="97763A422_18-8 Stainless Steel Button Head Hex Drive Screws_mat" />
+            <inertial mass="0.0" pos="0.19018415661602608 0.09613824715856857 -0.0006999999999859707" fullinertia="0.0 0.0 0.0 0.0 0.0 0.0" />
+          </body>
+        </body>
+        <body name="L1_Hip-assembly_Motor" pos="-7.460698725481052e-16 0.12822234157639403 0.0760509148547199" quat="-5.4106618771691195e-14 0.7071067811865551 -5.402570924638987e-14 -0.7071067811865398">
+          <geom mesh="Motor_visual" name="L1_Hip-assembly_Motor_Motor_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="Motor_mat" />
+          <geom mesh="Motor_collision00" name="L1_Hip-assembly_Motor_Motor_collision00_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" class="collision" contype="2" conaffinity="0" />
+          <inertial mass="0.4096463210987154" pos="-0.03569820729651781 0.00047016950890324023 -5.891982746496883e-06" fullinertia="0.0004025220023127328 0.0002265120671656266 0.0002329781421120636 1.5369569971652013e-06 -5.1817508723044354e-08 -2.626263518742984e-08" />
+          <body name="L1_Hip" pos="0.01362063866674939 0.10467684708083556 -0.01056141045359805" quat="0.0007836750244969084 0.7071063469192362 -0.0007836750244923424 -0.7071063469192204">
+            <joint type="hinge" name="L1_Hip" axis="-4.697039629231184e-14 -6.597624702550294e-15 1.0" pos="-0.010329361332245827 0.10470044247125657 0.03425000000004472" range="-1.4 0.3" limited="true" />
+            <geom mesh="Hip_visual" name="L1_Hip_Hip_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="Hip_mat" />
+            <geom mesh="Hip_collision00" name="L1_Hip_Hip_collision00_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" class="collision" contype="16" conaffinity="44" />
+            <geom mesh="Hip_collision01" name="L1_Hip_Hip_collision01_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" class="collision" contype="16" conaffinity="44" />
+            <inertial mass="0.06004978866133364" pos="-0.011737850293381901 0.056781548888039594 0.03452890091851359" fullinertia="9.149985054918731e-05 4.2114035993483215e-05 6.756720086945693e-05 -1.6848168269873224e-06 4.4312143919127327e-07 -1.3999053703786504e-05" />
+            <body name="L1_TopBearingArm" pos="-0.010441773919063842 -0.023492985793058505 -0.06243027618797083" quat="1.0 3.298810778655128e-15 4.722301127011522e-17 -2.9729747470065246e-23">
+              <geom mesh="TopBearingArm_visual" name="L1_TopBearingArm_TopBearingArm_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="TopBearingArm_mat" />
+              <inertial mass="0.010071933042027475" pos="1.6092032027371018e-05 0.1015808012293153 0.1487224978520654" fullinertia="3.5310860172682362e-06 1.450631746975495e-06 4.859837954482348e-06 -4.0544116968296744e-08 -8.490727278262125e-10 1.0572373826181374e-07" />
+            </body>
+            <body name="L1_Femur-assembly_Motor" pos="0.0 -1.2434497875801754e-16 0.050000000000000294" quat="-6.123233995736713e-17 1.0 -1.1083801705986991e-15 -2.4761952854449215e-29">
+              <geom mesh="Motor_visual" name="L1_Femur-assembly_Motor_Motor_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="Motor_mat" />
+              <geom mesh="Motor_collision00" name="L1_Femur-assembly_Motor_Motor_collision00_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" class="collision" contype="16" conaffinity="44" />
+              <inertial mass="0.4096463210987154" pos="-0.03569820729651805 0.00047016950890322635 -5.891982746489799e-06" fullinertia="0.00040252200231273523 0.00022651206716561137 0.0002329781421120463 1.5369569971632707e-06 -5.181750872299955e-08 -2.6262635186867496e-08" />
+              <body name="L1_Femur" pos="3.552713678800501e-17 -2.3092638912203257e-16 0.049999999999999906" quat="-2.609024107869116e-15 0.9999999999999999 -1.0876582373386682e-19 -3.63703973350725e-30">
+                <joint type="hinge" name="L1_Femur" axis="-1.0000000000019453 3.413175476775482e-07 -4.6970395863328604e-14" pos="-0.020629606468165876 4.66587113932843e-07 0.05000000000004316" range="-1.570796 0.0" limited="true" />
+                <geom mesh="Femur_visual" name="L1_Femur_Femur_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="Femur_mat" />
+                <geom mesh="Femur_collision00" name="L1_Femur_Femur_collision00_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" class="collision" contype="16" conaffinity="44" />
+                <inertial mass="0.2625613312102709" pos="-0.010506842856503822 0.0010903954621603546 0.05573622384797683" fullinertia="0.0009967009720741717 0.0007531813812867502 0.0002698639331518842 -1.085804358494347e-07 -3.987496092135415e-07 -2.1283656103655874e-05" />
+                <body name="L1_KneeBearingHolder" pos="-0.010613574659002083 -0.023522026587161113 -0.06243027618797112" quat="0.9999993858532673 6.283021968343857e-16 2.7946945824615743e-16 -0.0011082838480557962">
+                  <geom mesh="KneeBearingHolder_visual" name="L1_KneeBearingHolder_KneeBearingHolder_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="KneeBearingHolder_mat" />
+                  <inertial mass="0.03145100487069157" pos="8.16494929030367e-05 0.023664465997839494 0.277592879264248" fullinertia="3.918266382654522e-06 8.464485515650052e-06 8.119195188928393e-06 -3.356791517115097e-08 -2.1607608199540718e-08 7.260949751873975e-08" />
+                </body>
+                <body name="L1_TibiaMotorSpacer" pos="0.0 1.7763568394002505e-17 0.0" quat="1.0 -4.930380657631324e-32 -1.5777218104420236e-30 -2.9729821161698706e-23">
+                  <geom mesh="TibiaMotorSpacer_visual" name="L1_TibiaMotorSpacer_TibiaMotorSpacer_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="TibiaMotorSpacer_mat" />
+                  <inertial mass="0.019276186165043827" pos="0.0011206386667055404 0.00044769616849589153 0.030465747692158356" fullinertia="3.305228372673899e-05 8.755427749823794e-06 2.4304084546726773e-05 1.9462559670189727e-19 5.608519682451448e-20 -2.660784603174716e-07" />
+                  <body name="L1_Tibia-assembly_Motor" pos="-0.02425872266658846 -1.6537882174816333e-14 0.05000004724033181" quat="-2.3120957978048653e-16 7.204548843301458e-16 0.38268343236509034 0.9238795325112871">
+                    <geom mesh="Motor_visual" name="L1_Tibia-assembly_Motor_Motor_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="Motor_mat" />
+                    <geom mesh="Motor_collision00" name="L1_Tibia-assembly_Motor_Motor_collision00_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" class="collision" contype="16" conaffinity="44" />
+                    <inertial mass="0.4096463210987154" pos="-0.03569820729651808 0.0004701695089032371 -5.891982746494683e-06" fullinertia="0.00040252200231274005 0.00022651206716561904 0.00023297814211205797 1.5369569971636218e-06 -5.1817508722135904e-08 -2.626263519032107e-08" />
+                    <body name="L1_MotorPulley" pos="-0.007129361333247992 -0.033041575943746945 -0.019714907448652338" quat="3.138715303091385e-16 2.139491922633797e-15 0.707106781186559 0.7071067811865585">
+                      <geom mesh="MotorPulley_visual" name="L1_MotorPulley_MotorPulley_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="MotorPulley_mat" />
+                      <inertial mass="0.08827799534918106" pos="0.0068634644760760645 0.01971490744861646 0.03304157594370568" fullinertia="1.369501356953418e-05 8.182915999385841e-06 8.182916000116809e-06 -4.157530904546978e-18 -5.312211046395523e-18 -9.724305008452804e-17" />
+                    </body>
+                  </body>
+                </body>
+                <body name="L1_Tibia" pos="0.0 1.7763568394002505e-17 0.0" quat="1.0 -4.930380657631324e-32 -1.5777218104420236e-30 -2.9729821161698706e-23">
+                  <joint type="hinge" name="L1_Tibia" axis="1.0000000000019453 -3.413175476775482e-07 4.6970395863328604e-14" pos="-0.0186296064681791 4.619044786300754e-07 0.21500000000004324" range="-2.268928 0.20944" limited="true" />
+                  <geom mesh="Tibia_visual" name="L1_Tibia_Tibia_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="Tibia_mat" />
+                  <geom mesh="Tibia_collision00" name="L1_Tibia_Tibia_collision00_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" class="collision" contype="16" conaffinity="44" />
+                  <inertial mass="0.07204696639616184" pos="-0.010129361333294383 -0.044848098855134515 0.13119768648645866" fullinertia="0.00051494053537859 0.00043368534736973975 8.64906009003046e-05 -1.2662318588541347e-19 6.379699772897006e-19 -0.00017184764215891712" />
+                  <body name="L1_Foot" pos="0.0 1.7763568394002505e-17 0.0" quat="1.0 -4.930380657631324e-32 -1.5777218104420236e-30 -2.9729821161698706e-23">
+                    <geom mesh="Foot_visual" name="L1_Foot_Foot_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="Foot_mat" />
+                    <geom mesh="Foot_collision00" name="L1_Foot_Foot_collision00_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" class="collision" friction="2.0 0.1 0.01" contype="16" conaffinity="44" />
+                    <inertial mass="0.005848310349379349" pos="-0.010129361333294262 -0.08110000675989423 -0.02241281424631538" fullinertia="4.852143726610065e-07 3.9563184146563467e-07 2.0537045052559065e-07 -7.362238723482906e-20 1.1475106764685932e-20 8.947152236243236e-10" />
+                  </body>
+                  <body name="L1_KneePulley" pos="-0.015129361333294433 -0.019714907448671486 0.18195842405632348" quat="1.0 -1.9721522630525295e-31 8.048094239030209e-20 1.7908851187792775e-15">
+                    <geom mesh="KneePulley_visual" name="L1_KneePulley_KneePulley_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="KneePulley_mat" />
+                    <inertial mass="0.014437027464021155" pos="0.005000000000000027 0.019714860269061458 0.033041575943743975" fullinertia="1.8036170427229131e-06 1.2477470902524085e-06 1.2477464160606973e-06 -8.222526199550437e-20 -7.615631298344319e-12 -3.567476592758773e-17" />
+                  </body>
+                  <body name="L1_91223A411_316-Stainless-Steel-Ultra-Low-Profile-Socket-Head-Screw-3" pos="-0.003129361333294476 -0.0050000000000714985 0.22366025403791223" quat="0.7071067811865472 1.228619305189812e-15 -0.7071067811865493 1.2290416144351747e-15">
+                    <geom mesh="91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_visual" name="L1_91223A411_316-Stainless-Steel-Ultra-Low-Profile-Socket-Head-Screw-3_91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_mat" />
+                    <inertial mass="0.00043315874626906147" pos="1.5538108715457343e-07 -2.6208001700878737e-07 0.0016598662458681443" fullinertia="2.4595955712539032e-09 2.459708013493179e-09 9.51037686200268e-10 -4.0989526083311696e-14 9.098559235366957e-13 7.929660805321036e-13" />
+                  </body>
+                  <body name="L1_91223A411_316-Stainless-Steel-Ultra-Low-Profile-Socket-Head-Screw-4" pos="-0.003129361333294547 0.009999999999928467 0.2150000000000678" quat="0.7071067811865472 1.2283126465064744e-15 -0.7071067811865493 1.2295016282587724e-15">
+                    <geom mesh="91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_visual" name="L1_91223A411_316-Stainless-Steel-Ultra-Low-Profile-Socket-Head-Screw-4_91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_mat" />
+                    <inertial mass="0.00043315874626906147" pos="1.5538108715457349e-07 -2.6208001700878673e-07 0.0016598662458681087" fullinertia="2.459595571247127e-09 2.4597080134999554e-09 9.51037686200268e-10 -4.0989527777391626e-14 9.09855918454502e-13 7.929660805320861e-13" />
+                  </body>
+                  <body name="L1_91223A411_316-Stainless-Steel-Ultra-Low-Profile-Socket-Head-Screw-2" pos="-0.003129361333294476 -0.005000000000071534 0.20633974596222332" quat="0.7071067811865474 1.22831249677079e-15 -0.7071067811865496 1.2290413533323566e-15">
+                    <geom mesh="91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_visual" name="L1_91223A411_316-Stainless-Steel-Ultra-Low-Profile-Socket-Head-Screw-2_91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_mat" />
+                    <inertial mass="0.00043315874626906147" pos="1.5538108713680996e-07 -2.620800170087876e-07 0.001659866245868109" fullinertia="2.459595571257294e-09 2.459708013499957e-09 9.510376862036561e-10 -4.0989526083329726e-14 9.098559167604325e-13 7.92966082226162e-13" />
+                  </body>
+                  <body name="L1_91223A411_316-Stainless-Steel-Ultra-Low-Profile-Socket-Head-Screw-7" pos="-0.017129361333294426 -0.0050000000000714985 0.22366025403791218" quat="0.7071067811865472 -1.2585334887759465e-15 0.7071067811865479 1.3472123204510512e-15">
+                    <geom mesh="91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_visual" name="L1_91223A411_316-Stainless-Steel-Ultra-Low-Profile-Socket-Head-Screw-7_91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_mat" />
+                    <inertial mass="0.00043315874626906147" pos="1.553810871548733e-07 -2.6208001701855535e-07 0.0016598662458680944" fullinertia="2.459595571253891e-09 2.459708013493618e-09 9.510376861998213e-10 -4.098952941899533e-14 9.098559196391741e-13 7.929660802290766e-13" />
+                  </body>
+                  <body name="L1_91223A411_316-Stainless-Steel-Ultra-Low-Profile-Socket-Head-Screw-6" pos="-0.017129361333294426 -0.005000000000071534 0.20633974596222335" quat="0.7071067811865472 -1.2589934768009507e-15 0.7071067811865479 1.3475188232096593e-15">
+                    <geom mesh="91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_visual" name="L1_91223A411_316-Stainless-Steel-Ultra-Low-Profile-Socket-Head-Screw-6_91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_mat" />
+                    <inertial mass="0.00043315874626906147" pos="1.5538108715487328e-07 -2.6208001701855683e-07 0.0016598662458680944" fullinertia="2.459595571260668e-09 2.4597080135003955e-09 9.510376862032095e-10 -4.098952941898529e-14 9.098559162510425e-13 7.929660768409532e-13" />
+                  </body>
+                  <body name="L1_91223A411_316-Stainless-Steel-Ultra-Low-Profile-Socket-Head-Screw-5" pos="-0.017129361333294534 0.009999999999928467 0.21500000000006783" quat="0.7071067811865474 -1.258993327065265e-15 0.7071067811865481 1.347058478950256e-15">
+                    <geom mesh="91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_visual" name="L1_91223A411_316-Stainless-Steel-Ultra-Low-Profile-Socket-Head-Screw-5_91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_mat" />
+                    <inertial mass="0.00043315874626906147" pos="1.5538108715487334e-07 -2.620800170007927e-07 0.0016598662458680948" fullinertia="2.459595571253895e-09 2.4597080134970094e-09 9.510376861998217e-10 -4.098952772492553e-14 9.09855917945113e-13 7.9296607853502e-13" />
+                  </body>
+                  <body name="L1_CenterScrewMount" pos="0.0 1.7763568394002505e-17 0.0" quat="1.0 -4.930380657631324e-32 -1.5777218104420236e-30 -2.9729821161698706e-23">
+                    <geom mesh="CenterScrewMount_visual" name="L1_CenterScrewMount_CenterScrewMount_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="CenterScrewMount_mat" />
+                    <inertial mass="0.047739210456597056" pos="-0.0101293613332943 -0.06602309645041829 0.10264791960295454" fullinertia="0.00015707999346674818 0.00013971281366905678 1.814282998678456e-05 6.613267448758123e-20 1.5387268952635232e-19 -4.1998999424569017e-05" />
+                  </body>
+                </body>
+              </body>
+            </body>
+            <body name="L1_TibiaBearingTrack" pos="3.552713678800501e-17 1.0658141036401502e-16 3.6415315207705137e-16" quat="1.0 2.670256447826484e-15 2.208810534618833e-29 -1.1082714904429242e-15">
+              <geom mesh="TibiaBearingTrack_visual" name="L1_TibiaBearingTrack_TibiaBearingTrack_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="TibiaBearingTrack_mat" />
+              <geom mesh="TibiaBearingTrack_collision00" name="L1_TibiaBearingTrack_TibiaBearingTrack_collision00_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" class="collision" contype="16" conaffinity="44" />
+              <geom mesh="TibiaBearingTrack_collision01" name="L1_TibiaBearingTrack_TibiaBearingTrack_collision01_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" class="collision" contype="16" conaffinity="44" />
+              <geom mesh="TibiaBearingTrack_collision02" name="L1_TibiaBearingTrack_TibiaBearingTrack_collision02_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" class="collision" contype="16" conaffinity="44" />
+              <geom mesh="TibiaBearingTrack_collision03" name="L1_TibiaBearingTrack_TibiaBearingTrack_collision03_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" class="collision" contype="16" conaffinity="44" />
+              <inertial mass="0.019522681045455213" pos="0.011802411813756809 0.001162770787693351 0.04534476390374137" fullinertia="5.7033231713417463e-05 3.0515643350122702e-05 2.6840380927758067e-05 6.88301173926489e-09 -4.241861276258133e-09 7.292306729196435e-07" />
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="R4_MainClamp" pos="-0.2062839131172369 -0.18144046972349948 -0.13168027618801464" quat="0.9999993871500045 -6.779113122137469e-20 6.12323024311284e-17 -0.0011071131900001559">
+        <geom mesh="MainClamp_visual" name="R4_MainClamp_MainClamp_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="MainClamp_mat" />
+        <inertial mass="0.04116800954843034" pos="9.546824598153193e-07 0.12765191828596256 0.1327737923091254" fullinertia="2.5524204641740892e-05 4.75206793467592e-05 7.179871074046982e-05 -4.820195832649571e-08 -3.74661938749008e-11 -5.114731430829243e-09" />
+        <body name="R4_TopPlate" pos="3.552713678800501e-17 0.0 0.0" quat="1.0 -1.2037062152420224e-35 6.162975822039155e-33 1.4088911579575866e-19">
+          <geom mesh="TopPlate_visual" name="R4_TopPlate_TopPlate_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="TopPlate_mat" />
+          <geom mesh="TopPlate_collision00" name="R4_TopPlate_TopPlate_collision00_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" class="collision" contype="2" conaffinity="0" />
+          <inertial mass="0.05537159447168183" pos="-1.3288545540704119e-05 0.13422381820535692 0.14078027618800998" fullinertia="2.557130840197821e-05 2.3435446508748576e-05 4.8912254056163174e-05 4.729275636928478e-09 -5.31675771654793e-19 1.2079579072094785e-19" />
+          <body name="CenterRearBracket" pos="-0.20811732771595626 0.1809800947832137 0.13168027618801462" quat="0.9999993871500047 6.779113122137471e-20 -6.123230243112839e-17 0.001107113190000156">
+            <geom mesh="CenterRearBracket_visual" name="CenterRearBracket_CenterRearBracket_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="CenterRearBracket_mat" />
+            <geom mesh="CenterRearBracket_collision00" name="CenterRearBracket_CenterRearBracket_collision00_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" class="collision" contype="2" conaffinity="0" />
+            <geom mesh="CenterRearBracket_collision01" name="CenterRearBracket_CenterRearBracket_collision01_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" class="collision" contype="2" conaffinity="0" />
+            <inertial mass="0.11166799970467074" pos="0.21988095798983803 -1.6217602934343733e-10 0.013262746204565006" fullinertia="6.923344279965093e-05 0.00010745915513752508 9.566795933355424e-05 4.5373896734238866e-13 -2.1057758661886296e-05 2.7595441822237805e-13" />
+            <body name="Tail" pos="0.4580596738098191 -5.132806467717167e-10 -0.0008922771330621693" quat="0.9920599199341992 8.708139361888115e-17 -0.12576611332211357 4.873033635402334e-17">
+              <geom mesh="Tail_visual" name="Tail_Tail_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="Tail_mat" />
+              <geom mesh="Tail_collision00" name="Tail_Tail_collision00_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" class="collision" contype="2" conaffinity="0" />
+              <inertial mass="0.0265385080132133" pos="-0.22997769049766556 -2.096122130626618e-06 0.10100000000000006" fullinertia="2.734618355407519e-05 1.8466594141506585e-05 4.579508535690703e-05 -4.723013821096133e-11 -8.537095353676301e-20 -2.3319994186601406e-20" />
+            </body>
+          </body>
+          <body name="R4_95185A620_Zinc-Plated-Steel-Press-Fit-Nut-for-Sheet-Metal" pos="-2.842170943040401e-16 0.12822234157639417 0.1396936095213433" quat="-9.684278906830575e-16 1.0 1.40889115795815e-19 2.2114255647276122e-14">
+            <geom mesh="95185A620_Zinc-Plated Steel Press-Fit Nut for Sheet Metal_visual" name="R4_95185A620_Zinc-Plated-Steel-Press-Fit-Nut-for-Sheet-Metal_95185A620_Zinc-Plated Steel Press-Fit Nut for Sheet Metal_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="95185A620_Zinc-Plated Steel Press-Fit Nut for Sheet Metal_mat" />
+            <inertial mass="0.0007602159243625554" pos="-5.455227465288994e-06 1.3230274344830676e-07 0.0015824150822295634" fullinertia="4.734163387318686e-09 4.735476122857891e-09 8.746473510233099e-09 -1.2927849921640386e-13 -5.448949400302674e-13 -1.3210063663360556e-13" />
+          </body>
+          <body name="R4_91437A181_18-8-Stainless-Steel-Shims" pos="-3.1974423109204507e-16 0.12822234157639417 0.14316767618800996" quat="1.0 9.684278906830575e-16 6.162975822039155e-33 1.4088911579581798e-19">
+            <geom mesh="91437A181_18-8 Stainless Steel Shims_visual" name="R4_91437A181_18-8-Stainless-Steel-Shims_91437A181_18-8 Stainless Steel Shims_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="91437A181_18-8 Stainless Steel Shims_mat" />
+            <inertial mass="0.0002895701207840154" pos="-6.304324438879329e-13 8.592934616827445e-16 -0.0003936999999999302" fullinertia="2.397550824490251e-09 2.3975514399005577e-09 4.765180078421534e-09 2.2245376925469514e-22 1.0535446841345304e-22 1.1069841224833477e-22" />
+            <body name="R4_6661K11_Steel-Ball-Bearing" pos="3.552713678800501e-17 -8.881784197001253e-18 0.003000000000000007" quat="1.0 -9.860761315262648e-32 0.0 1.4088911579575866e-19">
+              <geom mesh="6661K11_Steel Ball Bearing_visual" name="R4_6661K11_Steel-Ball-Bearing_6661K11_Steel Ball Bearing_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="6661K11_Steel Ball Bearing_mat" />
+              <inertial mass="0.007450912198302509" pos="6.110689913761747e-14 -3.3449556562005267e-17 1.55262247503174e-11" fullinertia="2.0899327279613903e-07 2.0899327188337987e-07 3.757029797667871e-07 -1.2025126727824424e-19 2.3037385638873307e-19 -1.4041554227373724e-23" />
+              <body name="R4_90323A463_18-8-Stainless-Steel-Low-Profile-Precision-Shoulder-Screw" pos="3.552713678800501e-17 1.7763568394002505e-17 0.006000000000000034" quat="1.0 2.7105054312137512e-17 0.0 1.4088911579576034e-19">
+                <geom mesh="90323A463_18-8 Stainless Steel Low-Profile Precision Shoulder Screw_visual" name="R4_90323A463_18-8-Stainless-Steel-Low-Profile-Precision-Shoulder-Screw_90323A463_18-8 Stainless Steel Low-Profile Precision Shoulder Screw_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="90323A463_18-8 Stainless Steel Low-Profile Precision Shoulder Screw_mat" />
+                <inertial mass="0.003960834241107726" pos="-1.9300534759598174e-07 1.0086124650766087e-07 -0.005506903998607906" fullinertia="9.323524632682038e-08 9.323852659980227e-08 3.0835395858918885e-08 1.783741666058854e-14 7.707322394901594e-13 -7.565711223766821e-13" />
+              </body>
+            </body>
+          </body>
+          <body name="R4_97763A422_18-8-Stainless-Steel-Button-Head-Hex-Drive-Screws" pos="0.017697495885938077 0.08576296523421836 0.1323802761880103" quat="1.0 9.783767612797287e-16 6.162975822039155e-33 1.4088911579581858e-19">
+            <geom mesh="97763A422_18-8 Stainless Steel Button Head Hex Drive Screws_visual" name="R4_97763A422_18-8-Stainless-Steel-Button-Head-Hex-Drive-Screws_97763A422_18-8 Stainless Steel Button Head Hex Drive Screws_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="97763A422_18-8 Stainless Steel Button Head Hex Drive Screws_mat" />
+            <inertial mass="0.0" pos="0.18818416151882408 0.09613381870852214 -0.0006999999999958158" fullinertia="0.0 0.0 0.0 0.0 0.0 0.0" />
+          </body>
+        </body>
+        <body name="R4_Hip-assembly_Motor" pos="-7.105427357601002e-16 0.12822234157639403 0.0760509148547199" quat="-5.410679340968121e-14 0.7071067811865551 -5.40257969713053e-14 -0.7071067811865398">
+          <geom mesh="Motor_visual" name="R4_Hip-assembly_Motor_Motor_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="Motor_mat" />
+          <geom mesh="Motor_collision00" name="R4_Hip-assembly_Motor_Motor_collision00_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" class="collision" contype="2" conaffinity="0" />
+          <inertial mass="0.4096463210987154" pos="-0.03569820729651782 0.00047016950890322093 -5.891982746483812e-06" fullinertia="0.0004025220023127293 0.00022651206716561118 0.00023297814211205723 1.536956997165198e-06 -5.1817508723029954e-08 -2.6262635187336604e-08" />
+          <body name="R4_Hip" pos="0.013620638666749417 0.10467684708083554 -0.010561410453597979" quat="0.0007836750244969087 0.7071063469192364 -0.0007836750244923422 -0.7071063469192203">
+            <joint type="hinge" name="R4_Hip" axis="-1.148288559847196e-16 -6.597734406312644e-15 1.0" pos="-0.010329361332247267 0.10470044247125591 0.03425000000004461" range="-1.4 0.3" limited="true" />
+            <geom mesh="Hip_visual" name="R4_Hip_Hip_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="Hip_mat" />
+            <geom mesh="Hip_collision00" name="R4_Hip_Hip_collision00_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" class="collision" contype="8" conaffinity="52" />
+            <geom mesh="Hip_collision01" name="R4_Hip_Hip_collision01_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" class="collision" contype="8" conaffinity="52" />
+            <inertial mass="0.06004978866133364" pos="-0.01173785029338184 0.05678154888803917 0.03452890091851359" fullinertia="9.149985054918585e-05 4.211403599348292e-05 6.756720086945731e-05 -1.6848168269873158e-06 4.4312143919118025e-07 -1.3999053703786428e-05" />
+            <body name="R4_TopBearingArm" pos="-0.010441773919063842 -0.023492985793058523 -0.06243027618797082" quat="1.0 3.2988107786551278e-15 4.722301127011693e-17 1.0587911875196932e-22">
+              <geom mesh="TopBearingArm_visual" name="R4_TopBearingArm_TopBearingArm_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="TopBearingArm_mat" />
+              <inertial mass="0.010071933042027475" pos="1.609203202737612e-05 0.1015808012293146 0.1487224978520654" fullinertia="3.531086017266666e-06 1.4506317469739669e-06 4.859837954482998e-06 -4.054411696831861e-08 -8.490727278249363e-10 1.0572373826181866e-07" />
+            </body>
+            <body name="R4_Femur-assembly_Motor" pos="0.0 -1.0658141036401502e-16 0.0500000000000003" quat="-6.123233995736693e-17 1.0 -1.108380034989759e-15 -2.9039519461112016e-29">
+              <geom mesh="Motor_visual" name="R4_Femur-assembly_Motor_Motor_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="Motor_mat" />
+              <geom mesh="Motor_collision00" name="R4_Femur-assembly_Motor_Motor_collision00_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" class="collision" contype="8" conaffinity="52" />
+              <inertial mass="0.4096463210987154" pos="-0.03569820729651778 0.00047016950890322467 -5.891982746490463e-06" fullinertia="0.0004025220023127307 0.00022651206716562018 0.00023297814211206713 1.536956997164996e-06 -5.181750872242786e-08 -2.6262635187012243e-08" />
+              <body name="R4_Femur" pos="-3.552713678800501e-17 -1.7763568394002506e-16 0.04999999999999991" quat="-2.609024107869116e-15 0.9999999999999999 -1.08689674375498e-19 1.1903339307591588e-32">
+                <joint type="hinge" name="R4_Femur" axis="-1.0000000000019418 3.413175476775553e-07 -1.148284268732233e-16" pos="-0.020629606468166542 4.665871136552875e-07 0.050000000000043565" range="-1.570796 0.0" limited="true" />
+                <geom mesh="Femur_visual" name="R4_Femur_Femur_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="Femur_mat" />
+                <geom mesh="Femur_collision00" name="R4_Femur_Femur_collision00_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" class="collision" contype="8" conaffinity="52" />
+                <inertial mass="0.2625613312102709" pos="-0.010506842856503768 0.0010903954621603684 0.05573622384797683" fullinertia="0.0009967009720741556 0.0007531813812867258 0.0002698639331518808 -1.085804358504312e-07 -3.9874960921322726e-07 -2.128365610365601e-05" />
+                <body name="R4_KneeBearingHolder" pos="-0.010613574659002048 -0.023522026587161182 -0.062430276187971104" quat="0.9999993858532673 6.286062813046964e-16 4.5145889257946756e-18 -0.0011082838480557962">
+                  <geom mesh="KneeBearingHolder_visual" name="R4_KneeBearingHolder_KneeBearingHolder_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="KneeBearingHolder_mat" />
+                  <inertial mass="0.03145100487069157" pos="8.16494929030866e-05 0.0236644659978393 0.277592879264248" fullinertia="3.918266382643648e-06 8.46448551564002e-06 8.119195188928396e-06 -3.3567915170715536e-08 -2.1607608199015514e-08 7.260949751841651e-08" />
+                </body>
+                <body name="R4_TibiaMotorSpacer" pos="-3.552713678800501e-17 -1.7763568394002505e-17 0.0" quat="1.0 0.0 6.162975822039155e-33 1.0587911840678754e-22">
+                  <geom mesh="TibiaMotorSpacer_visual" name="R4_TibiaMotorSpacer_TibiaMotorSpacer_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="TibiaMotorSpacer_mat" />
+                  <inertial mass="0.019276186165043827" pos="0.0011206386667055072 0.00044769616849588985 0.030465747692158356" fullinertia="3.3052283726738435e-05 8.755427749823299e-06 2.4304084546726773e-05 1.8215786170915686e-19 5.275910929910796e-20 -2.6607846031749774e-07" />
+                  <body name="R4_Tibia-assembly_Motor" pos="-0.02425872266658846 -1.6573409311604337e-14 0.05000004724033181" quat="-2.312096777367268e-16 7.20396108670139e-16 0.38268343236509034 0.9238795325112871">
+                    <geom mesh="Motor_visual" name="R4_Tibia-assembly_Motor_Motor_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="Motor_mat" />
+                    <geom mesh="Motor_collision00" name="R4_Tibia-assembly_Motor_Motor_collision00_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" class="collision" contype="8" conaffinity="52" />
+                    <inertial mass="0.4096463210987154" pos="-0.03569820729651782 0.0004701695089032373 -5.891982746492715e-06" fullinertia="0.0004025220023127319 0.00022651206716562094 0.00023297814211205973 1.5369569971665329e-06 -5.1817508724334113e-08 -2.6262635188571336e-08" />
+                    <body name="R4_MotorPulley" pos="-0.007129361333248028 -0.03304157594374695 -0.01971490744865232" quat="3.1387165757079697e-16 2.139491760785075e-15 0.7071067811865591 0.7071067811865583">
+                      <geom mesh="MotorPulley_visual" name="R4_MotorPulley_MotorPulley_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="MotorPulley_mat" />
+                      <inertial mass="0.08827799534918106" pos="0.006863464476076012 0.019714907448616512 0.03304157594370563" fullinertia="1.3695013569533648e-05 8.182915999385867e-06 8.182916000116724e-06 -3.880172717233615e-18 -5.648165758318085e-18 -9.634648923915251e-17" />
+                    </body>
+                  </body>
+                </body>
+                <body name="R4_Tibia" pos="-3.552713678800501e-17 -1.7763568394002505e-17 0.0" quat="1.0 0.0 6.162975822039155e-33 1.0587911840678754e-22">
+                  <joint type="hinge" name="R4_Tibia" axis="1.0000000000019418 -3.413175476775553e-07 1.148284268732233e-16" pos="-0.01862960646817204 4.6190447835250183e-07 0.21500000000004355" range="-2.268928 0.20944" limited="true" />
+                  <geom mesh="Tibia_visual" name="R4_Tibia_Tibia_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="Tibia_mat" />
+                  <geom mesh="Tibia_collision00" name="R4_Tibia_Tibia_collision00_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" class="collision" contype="8" conaffinity="52" />
+                  <inertial mass="0.07204696639616184" pos="-0.010129361333294312 -0.044848098855134196 0.13119768648645866" fullinertia="0.0005149405353785737 0.00043368534736972414 8.649060090030287e-05 4.949749797125691e-19 4.036045552547308e-19 -0.00017184764215891606" />
+                  <body name="R4_Foot" pos="-3.552713678800501e-17 -1.7763568394002505e-17 0.0" quat="1.0 0.0 6.162975822039155e-33 1.0587911840678754e-22">
+                    <geom mesh="Foot_visual" name="R4_Foot_Foot_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="Foot_mat" />
+                    <geom mesh="Foot_collision00" name="R4_Foot_Foot_collision00_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" class="collision" friction="2.0 0.1 0.01" contype="8" conaffinity="52" />
+                    <inertial mass="0.005848310349379349" pos="-0.010129361333294177 -0.08110000675989372 -0.022412814246315377" fullinertia="4.852143726610031e-07 3.956318414655776e-07 2.053704505259159e-07 -1.937048417640235e-20 -1.6370120700033735e-21 8.947152236785306e-10" />
+                  </body>
+                  <body name="R4_KneePulley" pos="-0.015129361333294398 -0.019714907448671486 0.18195842405632348" quat="1.0 -9.860761315262648e-32 8.048094238934067e-20 1.7908852543882205e-15">
+                    <geom mesh="KneePulley_visual" name="R4_KneePulley_KneePulley_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="KneePulley_mat" />
+                    <inertial mass="0.014437027464021155" pos="0.004999999999999995 0.0197148602690613 0.03304157594374402" fullinertia="1.8036170427225752e-06 1.2477470902521827e-06 1.2477464160602636e-06 8.040531302366541e-20 -7.615631378600418e-12 -3.583739612653677e-17" />
+                  </body>
+                  <body name="R4_91223A411_316-Stainless-Steel-Ultra-Low-Profile-Socket-Head-Screw-3" pos="-0.003129361333294476 -0.005000000000071534 0.22366025403791223" quat="0.7071067811865472 1.2286194010797963e-15 -0.7071067811865493 1.2290417103251963e-15">
+                    <geom mesh="91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_visual" name="R4_91223A411_316-Stainless-Steel-Ultra-Low-Profile-Socket-Head-Screw-3_91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_mat" />
+                    <inertial mass="0.00043315874626906147" pos="1.5538108714352955e-07 -2.620800170087865e-07 0.0016598662458681029" fullinertia="2.4595955712606795e-09 2.459708013493162e-09 9.51037686203649e-10 -4.0989527777348226e-14 9.098559200778803e-13 7.929660839202397e-13" />
+                  </body>
+                  <body name="R4_91223A411_316-Stainless-Steel-Ultra-Low-Profile-Socket-Head-Screw-4" pos="-0.003129361333294547 0.00999999999992843 0.21500000000006775" quat="0.7071067811865472 1.2283127423964588e-15 -0.7071067811865493 1.2295017241487943e-15">
+                    <geom mesh="91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_visual" name="R4_91223A411_316-Stainless-Steel-Ultra-Low-Profile-Socket-Head-Screw-4_91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_mat" />
+                    <inertial mass="0.00043315874626906147" pos="1.553810871435296e-07 -2.6208001700878583e-07 0.0016598662458681029" fullinertia="2.459595571250515e-09 2.459708013493162e-09 9.51037686200261e-10 -4.098952777735432e-14 9.098559183838142e-13 7.929660822261641e-13" />
+                  </body>
+                  <body name="R4_91223A411_316-Stainless-Steel-Ultra-Low-Profile-Socket-Head-Screw-2" pos="-0.003129361333294476 -0.00500000000007157 0.20633974596222332" quat="0.7071067811865474 1.2283125926607744e-15 -0.7071067811865496 1.2290414492223785e-15">
+                    <geom mesh="91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_visual" name="R4_91223A411_316-Stainless-Steel-Ultra-Low-Profile-Socket-Head-Screw-2_91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_mat" />
+                    <inertial mass="0.00043315874626906147" pos="1.5538108714352966e-07 -2.6208001700878663e-07 0.001659866245868103" fullinertia="2.459595571260682e-09 2.459708013496551e-09 9.510376861968733e-10 -4.098952777735832e-14 9.098559166897487e-13 7.929660805320844e-13" />
+                  </body>
+                  <body name="R4_91223A411_316-Stainless-Steel-Ultra-Low-Profile-Socket-Head-Screw-7" pos="-0.01712936133329446 -0.0050000000000714985 0.22366025403791218" quat="0.7071067811865472 -1.2585334349302455e-15 0.7071067811865479 1.3472124163410708e-15">
+                    <geom mesh="91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_visual" name="R4_91223A411_316-Stainless-Steel-Ultra-Low-Profile-Socket-Head-Screw-7_91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_mat" />
+                    <inertial mass="0.00043315874626906147" pos="1.5538108714382943e-07 -2.620800170185544e-07 0.0016598662458680886" fullinertia="2.459595571253891e-09 2.4597080134936006e-09 9.510376861964262e-10 -4.098952433676035e-14 9.098559195684984e-13 7.929660785350151e-13" />
+                  </body>
+                  <body name="R4_91223A411_316-Stainless-Steel-Ultra-Low-Profile-Socket-Head-Screw-6" pos="-0.01712936133329446 -0.005000000000071534 0.20633974596222335" quat="0.7071067811865472 -1.25899342295525e-15 0.7071067811865479 1.347518919099679e-15">
+                    <geom mesh="91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_visual" name="R4_91223A411_316-Stainless-Steel-Ultra-Low-Profile-Socket-Head-Screw-6_91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_mat" />
+                    <inertial mass="0.00043315874626906147" pos="1.553810871438294e-07 -2.6208001701855593e-07 0.0016598662458680886" fullinertia="2.459595571260668e-09 2.4597080134936015e-09 9.510376861998143e-10 -4.098952603082016e-14 9.098559178744287e-13 7.929660802290734e-13" />
+                  </body>
+                  <body name="R4_91223A411_316-Stainless-Steel-Ultra-Low-Profile-Socket-Head-Screw-5" pos="-0.017129361333294534 0.009999999999928467 0.2150000000000678" quat="0.7071067811865474 -1.2589932732195642e-15 0.7071067811865481 1.3470585748402755e-15">
+                    <geom mesh="91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_visual" name="R4_91223A411_316-Stainless-Steel-Ultra-Low-Profile-Socket-Head-Screw-5_91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_mat" />
+                    <inertial mass="0.00043315874626906147" pos="1.5538108714382945e-07 -2.620800170185553e-07 0.001659866245868089" fullinertia="2.459595571250507e-09 2.459708013493604e-09 9.510376861964266e-10 -4.098952772488823e-14 9.098559178744255e-13 7.929660785350164e-13" />
+                  </body>
+                  <body name="R4_CenterScrewMount" pos="-3.552713678800501e-17 -1.7763568394002505e-17 0.0" quat="1.0 0.0 6.162975822039155e-33 1.0587911840678754e-22">
+                    <geom mesh="CenterScrewMount_visual" name="R4_CenterScrewMount_CenterScrewMount_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="CenterScrewMount_mat" />
+                    <inertial mass="0.047739210456597056" pos="-0.010129361333294253 -0.06602309645041779 0.10264791960295455" fullinertia="0.0001570799934667432 0.00013971281366905103 1.8142829986786293e-05 -1.6703295900597702e-19 4.068577922277992e-20 -4.199899942456876e-05" />
+                  </body>
+                </body>
+              </body>
+            </body>
+            <body name="R4_TibiaBearingTrack" pos="0.0 1.0658141036401502e-16 3.6415315207705137e-16" quat="1.0 2.670256447826484e-15 2.6149506412912134e-29 -1.1082713548340453e-15">
+              <geom mesh="TibiaBearingTrack_visual" name="R4_TibiaBearingTrack_TibiaBearingTrack_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="TibiaBearingTrack_mat" />
+              <geom mesh="TibiaBearingTrack_collision00" name="R4_TibiaBearingTrack_TibiaBearingTrack_collision00_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" class="collision" contype="8" conaffinity="52" />
+              <geom mesh="TibiaBearingTrack_collision01" name="R4_TibiaBearingTrack_TibiaBearingTrack_collision01_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" class="collision" contype="8" conaffinity="52" />
+              <geom mesh="TibiaBearingTrack_collision02" name="R4_TibiaBearingTrack_TibiaBearingTrack_collision02_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" class="collision" contype="8" conaffinity="52" />
+              <geom mesh="TibiaBearingTrack_collision03" name="R4_TibiaBearingTrack_TibiaBearingTrack_collision03_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" class="collision" contype="8" conaffinity="52" />
+              <inertial mass="0.019522681045455213" pos="0.011802411813756726 0.0011627707876933646 0.04534476390374137" fullinertia="5.70332317134163e-05 3.0515643350122052e-05 2.6840380927758284e-05 6.88301173929901e-09 -4.2418612762498055e-09 7.292306729196271e-07" />
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="L4_MainClamp" pos="-0.20571608688276327 0.18144046972349961 -0.13168027618801328" quat="0.0011071131900001574 2.7601582984490714e-34 0.0 0.9999993871500049">
+        <geom mesh="MainClamp_visual" name="L4_MainClamp_MainClamp_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="MainClamp_mat" />
+        <inertial mass="0.04116800954843034" pos="9.546824597955697e-07 0.12765191828596303 0.1327737923091254" fullinertia="2.5524204641743677e-05 4.752067934676262e-05 7.17987107404683e-05 -4.820195832638869e-08 -3.7466193882823877e-11 -5.114731430812328e-09" />
+        <body name="L4_TopPlate" pos="0.0 -3.552713678800501e-17 0.0" quat="1.0 1.8487405599572604e-53 0.0 1.5595687118311167e-19">
+          <geom mesh="TopPlate_visual" name="L4_TopPlate_TopPlate_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="TopPlate_mat" />
+          <geom mesh="TopPlate_collision00" name="L4_TopPlate_TopPlate_collision00_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" class="collision" contype="2" conaffinity="0" />
+          <inertial mass="0.05537159447168183" pos="-1.328854554072303e-05 0.1342238182053574 0.14078027618800998" fullinertia="2.5571308401983072e-05 2.3435446508752127e-05 4.891225405616057e-05 4.7292756369313775e-09 -5.424223470426729e-19 1.4448897599404192e-19" />
+          <body name="L4_95185A620_Zinc-Plated-Steel-Press-Fit-Nut-for-Sheet-Metal" pos="-3.552713678800501e-16 0.12822234157639414 0.1396936095213433" quat="-9.684278906830575e-16 1.0 1.5595687118311167e-19 2.2114255647276122e-14">
+            <geom mesh="95185A620_Zinc-Plated Steel Press-Fit Nut for Sheet Metal_visual" name="L4_95185A620_Zinc-Plated-Steel-Press-Fit-Nut-for-Sheet-Metal_95185A620_Zinc-Plated Steel Press-Fit Nut for Sheet Metal_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="95185A620_Zinc-Plated Steel Press-Fit Nut for Sheet Metal_mat" />
+            <inertial mass="0.0007602159243625554" pos="-5.455227465289197e-06 1.3230274344830742e-07 0.0015824150822295634" fullinertia="4.734163387317856e-09 4.735476122857907e-09 8.746473510226323e-09 -1.2927849921452918e-13 -5.44894940454275e-13 -1.3210063663266695e-13" />
+          </body>
+          <body name="L4_91437A181_18-8-Stainless-Steel-Shims" pos="-3.907985046680551e-16 0.12822234157639414 0.14316767618800996" quat="1.0 9.684278906830575e-16 6.213787183020939e-35 1.5595687118311167e-19">
+            <geom mesh="91437A181_18-8 Stainless Steel Shims_visual" name="L4_91437A181_18-8-Stainless-Steel-Shims_91437A181_18-8 Stainless Steel Shims_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="91437A181_18-8 Stainless Steel Shims_mat" />
+            <inertial mass="0.0002895701207840154" pos="-6.304324921021603e-13 8.59293354925338e-16 -0.0003936999999999302" fullinertia="2.3975508244900453e-09 2.3975514399022625e-09 4.765180078423228e-09 6.417455246792511e-22 -2.3444019339196945e-25 1.1046461407144562e-22" />
+            <body name="L4_6661K11_Steel-Ball-Bearing" pos="0.0 -8.881784197001253e-18 0.003000000000000007" quat="1.0 0.0 1.0766165472018742e-34 1.5595687118311167e-19">
+              <geom mesh="6661K11_Steel Ball Bearing_visual" name="L4_6661K11_Steel-Ball-Bearing_6661K11_Steel Ball Bearing_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="6661K11_Steel Ball Bearing_mat" />
+              <inertial mass="0.007450912198302509" pos="6.110689913761947e-14 -3.344955656200112e-17 1.55262203094253e-11" fullinertia="2.089932727961432e-07 2.0899327188327214e-07 3.757029797667329e-07 -1.3355606774660495e-19 2.236161499013342e-19 8.180303499651516e-22" />
+              <body name="L4_90323A463_18-8-Stainless-Steel-Low-Profile-Precision-Shoulder-Screw" pos="0.0 1.7763568394002505e-17 0.006000000000000032" quat="1.0 2.710505431213761e-17 -9.868613452817567e-35 1.5595687118311167e-19">
+                <geom mesh="90323A463_18-8 Stainless Steel Low-Profile Precision Shoulder Screw_visual" name="L4_90323A463_18-8-Stainless-Steel-Low-Profile-Precision-Shoulder-Screw_90323A463_18-8 Stainless Steel Low-Profile Precision Shoulder Screw_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="90323A463_18-8 Stainless Steel Low-Profile Precision Shoulder Screw_mat" />
+                <inertial mass="0.003960834241107726" pos="-1.9300534759665648e-07 1.0086124650765956e-07 -0.005506903998607906" fullinertia="9.323524632682072e-08 9.323852659988388e-08 3.083539585894599e-08 1.7837409704322042e-14 7.707322360925199e-13 -7.565711215371716e-13" />
+              </body>
+            </body>
+          </body>
+          <body name="L4_97763A422_18-8-Stainless-Steel-Button-Head-Hex-Drive-Screws" pos="0.017697495885938004 0.0857629652342183 0.1323802761880103" quat="1.0 9.78376761279729e-16 4.4689521509739195e-34 1.5595687118311167e-19">
+            <geom mesh="97763A422_18-8 Stainless Steel Button Head Hex Drive Screws_visual" name="L4_97763A422_18-8-Stainless-Steel-Button-Head-Hex-Drive-Screws_97763A422_18-8 Stainless Steel Button Head Hex Drive Screws_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="97763A422_18-8 Stainless Steel Button Head Hex Drive Screws_mat" />
+            <inertial mass="0.0" pos="-0.2238148285046933 0.09522155799904153 -0.0006999999999972049" fullinertia="0.0 0.0 0.0 0.0 0.0 0.0" />
+          </body>
+        </body>
+        <body name="L4_Hip-assembly_Motor" pos="-7.815970093361102e-16 0.128222341576394 0.0760509148547199" quat="-5.41066294262033e-14 0.7071067811865551 -5.4025719900901884e-14 -0.7071067811865398">
+          <geom mesh="Motor_visual" name="L4_Hip-assembly_Motor_Motor_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="Motor_mat" />
+          <geom mesh="Motor_collision00" name="L4_Hip-assembly_Motor_Motor_collision00_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" class="collision" contype="2" conaffinity="0" />
+          <inertial mass="0.4096463210987154" pos="-0.03569820729651782 0.0004701695089032218 -5.891982746452666e-06" fullinertia="0.00040252200231273973 0.0002265120671656293 0.00023297814211206062 1.5369569971652015e-06 -5.18175087225756e-08 -2.6262635185634425e-08" />
+          <body name="Full" pos="-0.055629361333297885 -0.05276218165683406 0.20611733261876075" quat="0.7071063478361519 -0.000782847244244215 -0.7071063478361671 0.000782847244244279">
+            <geom mesh="Full_visual" name="Full_Full_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="Full_mat" />
+            <geom mesh="Full_collision00" name="Full_Full_collision00_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" class="collision" contype="2" conaffinity="0" />
+            <inertial mass="0.11231701027208443" pos="0.0009999999999312837 -1.1546626803613072e-14 -0.03050000000000655" fullinertia="0.0002131130159041942 0.0015043479075209762 0.0017173860454183225 -3.632575840128102e-16 -4.564872310990238e-17 -1.287290274368078e-18" />
+            <body name="PowerTray" pos="0.0 0.0 0.0" quat="1.0 0.0 0.0 0.0">
+              <geom mesh="PowerTray_visual" name="PowerTray_PowerTray_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="PowerTray_mat" />
+              <inertial mass="0.2686346551373404" pos="-0.1343732581720531 2.2064086117763466e-10 -0.02650113973690883" fullinertia="0.000522219112560888 5.490098713261619e-05 0.0005736394305520358 -1.5698900003110606e-14 1.5275860171146908e-06 4.108258453986869e-15" />
+              <body name="spider_powerboard-unsaved-export-apkbnz_PCB" pos="-0.23599499975616367 -0.13499999977552005 -0.015500000000006092" quat="0.7071067811865476 0.0 0.0 0.7071067811865483">
+                <geom mesh="spider_powerboard-unsaved-export-apkbnz_PCB_visual" name="spider_powerboard-unsaved-export-apkbnz_PCB_spider_powerboard-unsaved-export-apkbnz_PCB_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="spider_powerboard-unsaved-export-apkbnz_PCB_mat" />
+                <inertial mass="0.07819399953462992" pos="0.13514628659571082 -0.10286493468875613 0.0007549999999999946" fullinertia="1.3849604462386454e-05 0.0001462066217853216 0.00016002651122464526 1.8156088589529823e-07 -3.0810823456375217e-20 -6.841377121785723e-36" />
+              </body>
+            </body>
+          </body>
+          <body name="L4_Hip" pos="0.013620638666749417 0.10467684708083556 -0.010561410453597979" quat="0.0007836750244969087 0.7071063469192364 -0.0007836750244923422 -0.7071063469192203">
+            <joint type="hinge" name="L4_Hip" axis="7.635823929680056e-18 -6.597734693041348e-15 1.0" pos="-0.010329361332247475 0.10470044247125625 0.034250000000043246" range="-0.3 1.4" limited="true" />
+            <geom mesh="Hip_visual" name="L4_Hip_Hip_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="Hip_mat" />
+            <geom mesh="Hip_collision00" name="L4_Hip_Hip_collision00_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" class="collision" contype="32" conaffinity="28" />
+            <geom mesh="Hip_collision01" name="L4_Hip_Hip_collision01_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" class="collision" contype="32" conaffinity="28" />
+            <inertial mass="0.06004978866133364" pos="-0.011737850293381858 0.056781548888039386 0.03452890091851359" fullinertia="9.149985054918672e-05 4.2114035993483066e-05 6.756720086945774e-05 -1.6848168269873236e-06 4.431214391912866e-07 -1.3999053703786453e-05" />
+            <body name="L4_TopBearingArm" pos="-0.010441773919063842 -0.023492985793058488 -0.06243027618797081" quat="1.0 3.298810778655128e-15 4.722301127011692e-17 -6.780447160959949e-23">
+              <geom mesh="TopBearingArm_visual" name="L4_TopBearingArm_TopBearingArm_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="TopBearingArm_mat" />
+              <inertial mass="0.010071933042027475" pos="1.6092032027358834e-05 0.10158080122931494 0.1487224978520654" fullinertia="3.531086017267424e-06 1.4506317469746225e-06 4.859837954482565e-06 -4.054411696831874e-08 -8.490727278383276e-10 1.0572373826181547e-07" />
+            </body>
+            <body name="L4_Femur-assembly_Motor" pos="3.552713678800501e-17 -1.2434497875801754e-16 0.050000000000000294" quat="-6.123233995736733e-17 1.0 -1.1083802086733482e-15 -2.902576756663615e-29">
+              <geom mesh="Motor_visual" name="L4_Femur-assembly_Motor_Motor_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="Motor_mat" />
+              <geom mesh="Motor_collision00" name="L4_Femur-assembly_Motor_Motor_collision00_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" class="collision" contype="32" conaffinity="28" />
+              <inertial mass="0.4096463210987154" pos="-0.03569820729651792 0.00047016950890324327 -5.891982746492614e-06" fullinertia="0.00040252200231273555 0.00022651206716562446 0.00023297814211206713 1.5369569971632665e-06 -5.181750872305771e-08 -2.626263518722894e-08" />
+              <body name="L4_Femur" pos="0.0 -2.1316282072803005e-16 0.04999999999999991" quat="-2.609024107869116e-15 0.9999999999999999 -1.0872774902396086e-19 4.62560764989166e-34">
+                <joint type="hinge" name="L4_Femur" axis="-1.0000000000019436 3.4131754767755175e-07 7.636253041512061e-18" pos="-0.02062960646816674 4.665871137940665e-07 0.05000000000004219" range="-1.570796 0.0" limited="true" />
+                <geom mesh="Femur_visual" name="L4_Femur_Femur_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="Femur_mat" />
+                <geom mesh="Femur_collision00" name="L4_Femur_Femur_collision00_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" class="collision" contype="32" conaffinity="28" />
+                <inertial mass="0.2625613312102709" pos="-0.01050684285650378 0.0010903954621603526 0.05573622384797682" fullinertia="0.0009967009720741613 0.0007531813812867407 0.0002698639331518808 -1.085804358521689e-07 -3.9874960921288326e-07 -2.1283656103655834e-05" />
+                <body name="L4_KneeBearingHolder" pos="-0.010613574659002012 -0.023522026587161165 -0.062430276187971104" quat="0.9999993858532673 6.286062813046964e-16 4.514588925794676e-18 -0.0011082838480557962">
+                  <geom mesh="KneeBearingHolder_visual" name="L4_KneeBearingHolder_KneeBearingHolder_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="KneeBearingHolder_mat" />
+                  <inertial mass="0.03145100487069157" pos="8.164949290290747e-05 0.023664465997839376 0.277592879264248" fullinertia="3.9182663826484305e-06 8.464485515645255e-06 8.11919518892883e-06 -3.356791517028293e-08 -2.1607608200099233e-08 7.260949751841423e-08" />
+                </body>
+                <body name="L4_TibiaMotorSpacer" pos="0.0 0.0 0.0" quat="1.0 0.0 0.0 -6.780446978410178e-23">
+                  <geom mesh="TibiaMotorSpacer_visual" name="L4_TibiaMotorSpacer_TibiaMotorSpacer_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="TibiaMotorSpacer_mat" />
+                  <inertial mass="0.019276186165043827" pos="0.0011206386667055128 0.00044769616849589067 0.030465747692158356" fullinertia="3.305228372673876e-05 8.755427749823438e-06 2.4304084546726556e-05 2.905453618424142e-19 7.879281920858011e-20 -2.660784603174982e-07" />
+                  <body name="L4_Tibia-assembly_Motor" pos="-0.024258722666588427 -1.6555645743210335e-14 0.050000047240331816" quat="-2.3120948777843354e-16 7.204549024959095e-16 0.38268343236509034 0.9238795325112871">
+                    <geom mesh="Motor_visual" name="L4_Tibia-assembly_Motor_Motor_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="Motor_mat" />
+                    <geom mesh="Motor_collision00" name="L4_Tibia-assembly_Motor_Motor_collision00_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" class="collision" contype="32" conaffinity="28" />
+                    <inertial mass="0.4096463210987154" pos="-0.03569820729651796 0.0004701695089032394 -5.891982746491524e-06" fullinertia="0.00040252200231273333 0.00022651206716561614 0.00023297814211205496 1.536956997164099e-06 -5.181750872186806e-08 -2.6262635190725818e-08" />
+                    <body name="L4_MotorPulley" pos="-0.007129361333247957 -0.03304157594374695 -0.01971490744865232" quat="3.138716790433602e-16 2.1394918099353604e-15 0.7071067811865591 0.7071067811865583">
+                      <geom mesh="MotorPulley_visual" name="L4_MotorPulley_MotorPulley_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="MotorPulley_mat" />
+                      <inertial mass="0.08827799534918106" pos="0.006863464476076028 0.019714907448616488 0.03304157594370566" fullinertia="1.3695013569533696e-05 8.182915999384798e-06 8.182916000115655e-06 -3.880647771185315e-18 -5.648642382179711e-18 -9.701216448651758e-17" />
+                    </body>
+                  </body>
+                </body>
+                <body name="L4_Tibia" pos="0.0 0.0 0.0" quat="1.0 0.0 0.0 -6.780446978410178e-23">
+                  <joint type="hinge" name="L4_Tibia" axis="1.0000000000019436 -3.4131754767755175e-07 -7.636253041512061e-18" pos="-0.018629606468172244 4.619044784912808e-07 0.21500000000004219" range="-2.268928 0.20944" limited="true" />
+                  <geom mesh="Tibia_visual" name="L4_Tibia_Tibia_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="Tibia_mat" />
+                  <geom mesh="Tibia_collision00" name="L4_Tibia_Tibia_collision00_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" class="collision" contype="32" conaffinity="28" />
+                  <inertial mass="0.07204696639616184" pos="-0.010129361333294314 -0.04484809885513436 0.13119768648645866" fullinertia="0.0005149405353785811 0.0004336853473697304 8.6490600900302e-05 4.024719411276618e-20 7.848156045556383e-19 -0.00017184764215891657" />
+                  <body name="L4_Foot" pos="0.0 0.0 0.0" quat="1.0 0.0 0.0 -6.780446978410178e-23">
+                    <geom mesh="Foot_visual" name="L4_Foot_Foot_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="Foot_mat" />
+                    <geom mesh="Foot_collision00" name="L4_Foot_Foot_collision00_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" class="collision" friction="2.0 0.1 0.01" contype="32" conaffinity="28" />
+                    <inertial mass="0.005848310349379349" pos="-0.010129361333294232 -0.08110000675989396 -0.022412814246315374" fullinertia="4.85214372661059e-07 3.9563184146568745e-07 2.053704505259159e-07 3.4839861331718016e-20 -1.522387368751154e-20 8.947152236514272e-10" />
+                  </body>
+                  <body name="L4_KneePulley" pos="-0.015129361333294433 -0.019714907448671503 0.18195842405632348" quat="1.0 -9.860761315262648e-32 8.048094238933874e-20 1.7908850807046306e-15">
+                    <geom mesh="KneePulley_visual" name="L4_KneePulley_KneePulley_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="KneePulley_mat" />
+                    <inertial mass="0.014437027464021155" pos="0.0049999999999999715 0.019714860269061354 0.033041575943743975" fullinertia="1.8036170427225815e-06 1.2477470902526207e-06 1.2477464160608057e-06 2.6196221642770882e-20 -7.615631432878614e-12 -3.5837395999613787e-17" />
+                  </body>
+                  <body name="L4_91223A411_316-Stainless-Steel-Ultra-Low-Profile-Socket-Head-Screw-3" pos="-0.003129361333294476 -0.005000000000071516 0.22366025403791223" quat="0.7071067811865472 1.2286192782669509e-15 -0.7071067811865493 1.2290415875123532e-15">
+                    <geom mesh="91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_visual" name="L4_91223A411_316-Stainless-Steel-Ultra-Low-Profile-Socket-Head-Screw-3_91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_mat" />
+                    <inertial mass="0.00043315874626906147" pos="1.5538108714373281e-07 -2.62080017008787e-07 0.0016598662458681057" fullinertia="2.4595955712606795e-09 2.4597080134931705e-09 9.510376862002647e-10 -4.0989526083282306e-14 9.098559200776931e-13 7.929660822261686e-13" />
+                  </body>
+                  <body name="L4_91223A411_316-Stainless-Steel-Ultra-Low-Profile-Socket-Head-Screw-4" pos="-0.003129361333294547 0.009999999999928448 0.21500000000006775" quat="0.7071067811865472 1.2283126195836133e-15 -0.7071067811865493 1.229501601335951e-15">
+                    <geom mesh="91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_visual" name="L4_91223A411_316-Stainless-Steel-Ultra-Low-Profile-Socket-Head-Screw-4_91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_mat" />
+                    <inertial mass="0.00043315874626906147" pos="1.5538108714373287e-07 -2.6208001700878626e-07 0.0016598662458681057" fullinertia="2.459595571250515e-09 2.4597080134897824e-09 9.510376862002647e-10 -4.0989527777358266e-14 9.098559166895654e-13 7.929660805321089e-13" />
+                  </body>
+                  <body name="L4_91223A411_316-Stainless-Steel-Ultra-Low-Profile-Socket-Head-Screw-2" pos="-0.003129361333294476 -0.005000000000071551 0.20633974596222332" quat="0.7071067811865474 1.2283124698479289e-15 -0.7071067811865496 1.2290413264095354e-15">
+                    <geom mesh="91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_visual" name="L4_91223A411_316-Stainless-Steel-Ultra-Low-Profile-Socket-Head-Screw-2_91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_mat" />
+                    <inertial mass="0.00043315874626906147" pos="1.553810871614965e-07 -2.620800170087871e-07 0.001659866245868106" fullinertia="2.459595571260682e-09 2.459708013493172e-09 9.510376861968766e-10 -4.098952947142419e-14 9.098559166895696e-13 7.92966082226161e-13" />
+                  </body>
+                  <body name="L4_91223A411_316-Stainless-Steel-Ultra-Low-Profile-Socket-Head-Screw-7" pos="-0.0171293613332945 -0.005000000000071516 0.22366025403791218" quat="0.7071067811865472 -1.2585334618530855e-15 0.7071067811865479 1.3472122935282278e-15">
+                    <geom mesh="91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_visual" name="L4_91223A411_316-Stainless-Steel-Ultra-Low-Profile-Socket-Head-Screw-7_91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_mat" />
+                    <inertial mass="0.00043315874626906147" pos="1.553810871440327e-07 -2.620800170185549e-07 0.0016598662458680916" fullinertia="2.459595571253891e-09 2.4597080134902216e-09 9.510376861930413e-10 -4.098952772489211e-14 9.098559195683074e-13 7.929660768409519e-13" />
+                  </body>
+                  <body name="L4_91223A411_316-Stainless-Steel-Ultra-Low-Profile-Socket-Head-Screw-6" pos="-0.0171293613332945 -0.005000000000071551 0.20633974596222335" quat="0.7071067811865472 -1.2589934498780898e-15 0.7071067811865479 1.3475187962868361e-15">
+                    <geom mesh="91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_visual" name="L4_91223A411_316-Stainless-Steel-Ultra-Low-Profile-Socket-Head-Screw-6_91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_mat" />
+                    <inertial mass="0.00043315874626906147" pos="1.5538108714403266e-07 -2.6208001701855636e-07 0.0016598662458680916" fullinertia="2.4595955712538916e-09 2.4597080134969987e-09 9.510376861998176e-10 -4.098952941895193e-14 9.098559178742379e-13 7.929660819231501e-13" />
+                  </body>
+                  <body name="L4_91223A411_316-Stainless-Steel-Ultra-Low-Profile-Socket-Head-Screw-5" pos="-0.017129361333294534 0.009999999999928467 0.2150000000000678" quat="0.7071067811865474 -1.258993150406719e-15 0.7071067811865481 1.3470584520274324e-15">
+                    <geom mesh="91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_visual" name="L4_91223A411_316-Stainless-Steel-Ultra-Low-Profile-Socket-Head-Screw-5_91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="91223A411_316 Stainless Steel Ultra-Low-Profile Socket Head Screw_mat" />
+                    <inertial mass="0.00043315874626906147" pos="1.5538108714403272e-07 -2.620800170007922e-07 0.0016598662458680918" fullinertia="2.459595571250507e-09 2.459708013493613e-09 9.510376861964299e-10 -4.098952772489614e-14 9.09855921262374e-13 7.929660785350192e-13" />
+                  </body>
+                  <body name="L4_CenterScrewMount" pos="0.0 0.0 0.0" quat="1.0 0.0 0.0 -6.780446978410178e-23">
+                    <geom mesh="CenterScrewMount_visual" name="L4_CenterScrewMount_CenterScrewMount_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="CenterScrewMount_mat" />
+                    <inertial mass="0.047739210456597056" pos="-0.010129361333294295 -0.06602309645041803 0.10264791960295455" fullinertia="0.00015707999346674633 0.00013971281366905412 1.814282998678716e-05 2.6150458554964263e-19 1.320911423155267e-19 -4.199899942456889e-05" />
+                  </body>
+                </body>
+              </body>
+            </body>
+            <body name="L4_TibiaBearingTrack" pos="3.552713678800501e-17 1.0658141036401502e-16 3.6415315207705137e-16" quat="1.0 2.670256447826484e-15 2.6134098973357036e-29 -1.1082715285176346e-15">
+              <geom mesh="TibiaBearingTrack_visual" name="L4_TibiaBearingTrack_TibiaBearingTrack_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="TibiaBearingTrack_mat" />
+              <geom mesh="TibiaBearingTrack_collision00" name="L4_TibiaBearingTrack_TibiaBearingTrack_collision00_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" class="collision" contype="32" conaffinity="28" />
+              <geom mesh="TibiaBearingTrack_collision01" name="L4_TibiaBearingTrack_TibiaBearingTrack_collision01_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" class="collision" contype="32" conaffinity="28" />
+              <geom mesh="TibiaBearingTrack_collision02" name="L4_TibiaBearingTrack_TibiaBearingTrack_collision02_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" class="collision" contype="32" conaffinity="28" />
+              <geom mesh="TibiaBearingTrack_collision03" name="L4_TibiaBearingTrack_TibiaBearingTrack_collision03_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" class="collision" contype="32" conaffinity="28" />
+              <inertial mass="0.019522681045455213" pos="0.011802411813756786 0.001162770787693349 0.04534476390374137" fullinertia="5.7033231713416826e-05 3.051564335012227e-05 2.6840380927758284e-05 6.883011739190703e-09 -4.24186127625351e-09 7.292306729196284e-07" />
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="BodyCrossConnector-1" pos="0.0 0.0 0.0" quat="1.0 0.0 0.0 0.0">
+        <geom mesh="BodyCrossConnector_visual" name="BodyCrossConnector-1_BodyCrossConnector_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="BodyCrossConnector_mat" />
+        <inertial mass="0.06807142347039927" pos="0.0360000000000006 -1.0274001377842669e-15 0.009444260056464229" fullinertia="0.00010716470192822153 2.1400796242481432e-05 8.804687091382167e-05 -9.990941407526929e-20 -1.2231155758352097e-18 -1.3265621025323106e-18" />
+        <body name="Battery" pos="0.0019999999999999753 -1.1703039298603876e-17 0.0" quat="1.0 9.814173288601062e-16 0.0 0.0">
+          <geom mesh="Battery_visual" name="Battery_Battery_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="Battery_mat" />
+          <inertial mass="0.9746009172505679" pos="-3.250021794671543e-05 -8.287989263762794e-06 0.027999999999999997" fullinertia="0.00046097724434201147 0.006147416116566879 0.006509156698031372 -1.100164464987416e-06 -2.1468099355603137e-19 -5.454263339264511e-20" />
+        </body>
+        <body name="IMUPlatform" pos="0.0 0.0 0.0" quat="1.0 0.0 0.0 0.0">
+          <geom mesh="IMUPlatform_visual" name="IMUPlatform_IMUPlatform_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="IMUPlatform_mat" />
+          <inertial mass="0.01790984882726266" pos="0.0009999999999991494 1.130510223255606e-13 -0.010586011821013827" fullinertia="2.143803713184607e-06 7.97955130169692e-06 6.492004310235793e-06 -3.43438611055878e-21 -4.8730864246723966e-20 4.54558069593467e-18" />
+          <body name="IMUCircuitBoard" pos="1.1102230246251566e-17 -2.275957200481571e-17 -0.006510000000000009" quat="1.0 -3.1720657846433035e-16 0.0 0.0">
+            <geom mesh="IMUCircuitBoard_visual" name="IMUCircuitBoard_IMUCircuitBoard_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="IMUCircuitBoard_mat" />
+            <inertial mass="0.00040108901355176294" pos="0.001042769262510983 0.0016046529113687437 -0.0005000000000000006" fullinertia="6.263346741404179e-09 9.001473803241113e-09 1.5197972375720002e-08 -1.0789298817194213e-10 -6.844873123662845e-26 2.047628414948676e-25" />
+            <body name="IMU" pos="0.0009999999999999853 -1.0547118733938987e-17 0.0005000000000000004" quat="1.0 0.0 0.0 0.0">
+              <geom mesh="IMU_visual" name="IMU_IMU_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="IMU_mat" />
+              <inertial mass="4.687e-06" pos="2.7755575615628914e-19 1.3552527156068805e-19 8.597901537443014e-35" fullinertia="1.9529166666666867e-12 1.9529166666667125e-12 3.1246666666666654e-12 -1.5880173695123546e-27 -1.0074591126498804e-42 -1.7936620343357659e-41" />
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="BodyCrossConnector-2" pos="-0.07000000000000026 1.7810289313131307e-17 6.933347799794049e-34" quat="1.0 0.0 0.0 0.0">
+        <geom mesh="BodyCrossConnector_visual" name="BodyCrossConnector-2_BodyCrossConnector_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="BodyCrossConnector_mat" />
+        <inertial mass="0.06807142347039927" pos="0.0360000000000006 -1.0274001377842669e-15 0.009444260056464229" fullinertia="0.00010716470192822153 2.1400796242481432e-05 8.804687091382168e-05 -9.990941407526967e-20 -1.2163393122571753e-18 -1.3265621025323106e-18" />
+        <body name="LeftRear" pos="0.07 -0.04253414710902044 -0.031375702290074234" quat="0.9923319378854886 -0.12360147674049386 0.0 0.0">
+          <geom mesh="LeftRear_visual" name="LeftRear_LeftRear_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="LeftRear_mat" />
+          <geom mesh="LeftRear_collision00" name="LeftRear_LeftRear_collision00_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" class="collision" contype="2" conaffinity="0" />
+          <inertial mass="0.033177270625682695" pos="-0.07496082308568552 0.10192014246788063 0.10099999999999996" fullinertia="1.6104852016550107e-05 7.497288997301838e-05 9.105562380915125e-05 -1.0685083108438517e-05 -4.552496004229617e-21 -4.8558909359944666e-20" />
+        </body>
+      </body>
+      <body name="BodyCrossConnector-3" pos="-0.1380000000000003 3.6143405862088426e-17 0.0" quat="1.0 0.0 0.0 0.0">
+        <geom mesh="BodyCrossConnector_visual" name="BodyCrossConnector-3_BodyCrossConnector_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="BodyCrossConnector_mat" />
+        <inertial mass="0.06807142347039927" pos="0.0360000000000006 -1.0274001377842669e-15 0.009444260056464229" fullinertia="0.00010716470192822153 2.1400796242481432e-05 8.804687091382168e-05 -9.99094140752716e-20 -1.2061749168901237e-18 -1.3265621025323106e-18" />
+        <body name="RightRear" pos="0.138 0.042534147109020454 -0.03137570229007413" quat="0.9923319378854886 0.12360147674049501 0.0 0.0">
+          <geom mesh="RightRear_visual" name="RightRear_RightRear_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="RightRear_mat" />
+          <geom mesh="RightRear_collision00" name="RightRear_RightRear_collision00_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" class="collision" contype="2" conaffinity="0" />
+          <inertial mass="0.033258133145168484" pos="-0.07494456433054225 -0.10186914368793946 0.10099999999999998" fullinertia="1.6184571103549034e-05 7.530772266512235e-05 9.14701216799079e-05 1.0725866012565292e-05 8.163426130192853e-20 6.64841857468852e-20" />
+        </body>
+      </body>
+      <body name="BodyCrossConnector-4" pos="0.06799999999999978 -3.735356810190346e-17 6.933347799794049e-34" quat="1.0 0.0 0.0 0.0">
+        <geom mesh="BodyCrossConnector_visual" name="BodyCrossConnector-4_BodyCrossConnector_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="BodyCrossConnector_mat" />
+        <inertial mass="0.06807142347039927" pos="0.0360000000000006 -1.027400137784267e-15 0.009444260056464229" fullinertia="0.00010716470192822153 2.1400796242481215e-05 8.804687091382157e-05 -9.99094140752716e-20 -1.2197274440461925e-18 -1.3265621025323106e-18" />
+        <body name="BatteryCover" pos="-0.068 1.826431313898447e-18 -0.050499999999999996" quat="1.0 0.0 0.0 0.0">
+          <geom mesh="BatteryCover_visual" name="BatteryCover_BatteryCover_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="BatteryCover_mat" />
+          <inertial mass="0.06746754158410939" pos="-0.01865371143537104 -2.0528477560919762e-07 0.10099999999999999" fullinertia="4.756118331768628e-05 0.000461434125748691 0.0005089503307053216 -6.664348048962214e-11 -1.0842021724855044e-19 -4.877056891612651e-21" />
+        </body>
+        <body name="LeftFront" pos="-0.08000000000000002 -0.04253414710902044 -0.031375702290074234" quat="0.9923319378854886 -0.12360147674049386 0.0 0.0">
+          <geom mesh="LeftFront_visual" name="LeftFront_LeftFront_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="LeftFront_mat" />
+          <geom mesh="LeftFront_collision00" name="LeftFront_LeftFront_collision00_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" class="collision" contype="2" conaffinity="0" />
+          <inertial mass="0.026117810959445074" pos="0.07112793662132123 0.10282821295493069 0.10099999999999999" fullinertia="1.4005115619714282e-05 3.3224287522941056e-05 4.721199126868241e-05 6.622573886338609e-06 4.237015430770106e-20 4.15229093267016e-21" />
+        </body>
+        <body name="RightFront" pos="-0.08000000000000002 0.042534147109020454 -0.03137570229007413" quat="0.9923319378854886 0.12360147674049501 0.0 0.0">
+          <geom mesh="RightFront_visual" name="RightFront_RightFront_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="RightFront_mat" />
+          <geom mesh="RightFront_collision00" name="RightFront_RightFront_collision00_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" class="collision" contype="2" conaffinity="0" />
+          <inertial mass="0.026117084265410352" pos="0.07112655623909514 -0.10282818616992068 0.10100000000000002" fullinertia="1.4005444102587183e-05 3.32226632997954e-05 4.721069601287239e-05 -6.623287318226714e-06 3.9070257463703195e-20 -2.6214017271869094e-20" />
+        </body>
+      </body>
+    </body>
+    <body name="TopClamp-5" pos="0.0017612788418876237 -9.08435697487775e-05 -1.2967404927621828e-15" quat="0.0011071131900002196 5.907457718151948e-18 9.444960411657845e-16 0.9999993871500052">
+      <freejoint />
+      <geom mesh="TopClamp_visual" name="TopClamp-5_TopClamp_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="TopClamp_mat" />
+      <inertial mass="0.0327152280129467" pos="0.06999464175879785 -0.09974364091584625 0.02312957098862659" fullinertia="2.9289074635447664e-06 1.3120359278477643e-05 1.2644878551874503e-05 -1.6899997822688247e-09 -1.896636019572711e-10 -1.3990793190232903e-07" />
+    </body>
+    <body name="TopClamp-6" pos="0.13976127884188766 -9.084356974851105e-05 -1.2612133559741778e-15" quat="0.001107113190000218 -1.4909312675082934e-17 9.4443766153093e-16 0.9999993871500048">
+      <freejoint />
+      <geom mesh="TopClamp_visual" name="TopClamp-6_TopClamp_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="TopClamp_mat" />
+      <inertial mass="0.0327152280129467" pos="0.06999464175879769 -0.09974364091584598 0.023129570988626565" fullinertia="2.928907463544868e-06 1.3120359278477386e-05 1.2644878551875136e-05 -1.6899997822410089e-09 -1.896636018681696e-10 -1.3990793190232853e-07" />
+    </body>
+    <body name="TopClamp-2" pos="-0.13779213652734856 0.00021865389488519667 -1.0480505352461477e-15" quat="0.9999993871500047 9.439419550959089e-16 1.0576776245957397e-18 -0.001107113190000156">
+      <freejoint />
+      <geom mesh="TopClamp_visual" name="TopClamp-2_TopClamp_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="TopClamp_mat" />
+      <inertial mass="0.0327152280129467" pos="0.06999464175879747 -0.09974364091584581 0.023129570988626565" fullinertia="2.9289074635440998e-06 1.3120359278477498e-05 1.2644878551876888e-05 -1.6899997823791793e-09 -1.896636021633609e-10 -1.3990793190238337e-07" />
+    </body>
+  </worldbody>
+</mujoco>

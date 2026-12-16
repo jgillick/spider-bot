@@ -1,0 +1,4 @@
+(version 1)
+(rule "48 V clearance"
+  (constraint clearance (min 0.6mm))
+  (condition "A.NetClass == 'HV48' && B.Net != A.Net && B.Type != 'Hole'"))
