@@ -9,6 +9,7 @@ from genesis_forge.managers import (
     TerminationManager,
     ContactManager,
     EntityManager,
+    EventManager,
     ObservationManager,
     VelocityCommandManager,
     ActuatorMonitor,
@@ -17,7 +18,7 @@ from genesis_forge.managers import (
 )
 from genesis_forge.managers.actuator import ActuatorManager, NoisyValue
 from genesis_forge.managers.command.velocity_command import VelocityCommandRange
-from genesis_forge.mdp import reset, rewards, terminations, observations
+from genesis_forge.mdp import reset, rewards, terminations, observations, randomize
 
 
 from spiderbot.environment import BaseSpiderRobotEnv, Terrain, EnvMode
@@ -128,10 +129,9 @@ class SpiderRobotEnv(BaseSpiderRobotEnv):
         self.foot_angle_mdp = FootAngleMdp(self, foot_name_pattern="[RL][1-4]_Foot")
 
         ##
-        # Robot manager
-        self.robot_manager = EntityManager(
+        # Environment events
+        self.event_manager = EventManager(
             self,
-            entity=self.robot,
             on_reset={
                 "position": {
                     "fn": (
@@ -141,7 +141,7 @@ class SpiderRobotEnv(BaseSpiderRobotEnv):
                             subterrain=self.curriculum_terrain,
                         )
                         if self.mode == "train"
-                        else reset.position(position=(0.0, 0.0, STABLE_HEIGHT))
+                        else reset.position()
                     ),
                 },
                 # Must come after "position", since it builds on the position and heading.
@@ -156,9 +156,9 @@ class SpiderRobotEnv(BaseSpiderRobotEnv):
                 # Setting the mass is slow (~120ms per call), so only re-randomize it
                 # every ~10 iterations, instead of on every reset.
                 "random_mass": {
-                    "fn": reset.randomize_link_mass_shift(
+                    "fn": randomize.link_mass_shift(
                         mass_range=(0.0, 5.0),
-                        link_name="Body",
+                        link_names="Body",
                         min_step_count_between_reset=250,
                     ),
                 },
@@ -169,7 +169,7 @@ class SpiderRobotEnv(BaseSpiderRobotEnv):
                         friction_range=(0.4, 1.5),
                     ),
                 },
-            },
+            }
         )
 
         ##
@@ -329,7 +329,6 @@ class SpiderRobotEnv(BaseSpiderRobotEnv):
                     "weight": 0.5,
                     "fn": rewards.command_tracking_attitude(
                         attitude_command=self.attitude_command_manager,
-                        entity_manager=self.robot_manager,
                     ),
                 },
                 # Penalize the tilt away from the commanded attitude (level when there's
@@ -338,7 +337,6 @@ class SpiderRobotEnv(BaseSpiderRobotEnv):
                     "weight": -1.5,
                     "fn": rewards.flat_orientation_l2(
                         attitude_command=self.attitude_command_manager,
-                        entity_manager=self.robot_manager,
                     ),
                 },
                 "ang_vel_xy_l2": {
@@ -383,21 +381,16 @@ class SpiderRobotEnv(BaseSpiderRobotEnv):
                     "when": self.vel_command_manager.when_stopped(),
 
                 },
-                # "stopped_action_rate": {
-                #     "weight": -0.05,
-                #     "fn": rewards.action_rate_l2(),
-                #     "when": self.vel_command_manager.when_stopped(),
-                # },
                 "feet_slide": {
                     "weight": -0.1,
                     "fn": rewards.feet_slide(
                         contact_manager=self.foot_contact_manager,
                     ),
                 },
-                "leg_angle": {
-                    "weight": -0.02,
-                    "fn": self.foot_angle_mdp.reward,
-                },
+                # "leg_angle": {
+                #     "weight": -0.02,
+                #     "fn": self.foot_angle_mdp.reward,
+                # },
                 "action_rate": {
                     "weight": -0.02,
                     "fn": rewards.action_rate_l2(),
@@ -495,11 +488,11 @@ class SpiderRobotEnv(BaseSpiderRobotEnv):
                     ),
                 },
                 "dof_position": {
-                    "fn": lambda env: self.action_manager.get_dofs_position(),
+                    "fn": observations.entity_dofs_position(),
                     "noise": 0.01,
                 },
                 "dof_velocity": {
-                    "fn": lambda env: self.action_manager.get_dofs_velocity(),
+                    "fn": observations.entity_dofs_velocity(),
                     "scale": 0.1,
                     "noise": 0.1,
                 },
@@ -517,7 +510,7 @@ class SpiderRobotEnv(BaseSpiderRobotEnv):
                     "fn": self.height_sensor_observation,
                 },
                 "linear_velocity": {
-                    "fn": lambda env: self.robot_manager.get_linear_velocity(),
+                    "fn": observations.entity_linear_velocity(),
                 },
                 "foot_contacts": {
                     "fn": observations.contact_force(
@@ -531,7 +524,7 @@ class SpiderRobotEnv(BaseSpiderRobotEnv):
                     "scale": 0.1,
                 },
                 "force": {
-                    "fn": lambda env: self.actuator_manager.get_dofs_force(),
+                    "fn": observations.entity_dofs_force(),
                     "scale": 0.1,
                 },
                 "power": {
@@ -577,19 +570,19 @@ class SpiderRobotEnv(BaseSpiderRobotEnv):
             "energy"
         ].weight
         extras["episode"]["Curriculum / random_pose_probability"] = (
-            self.robot_manager.on_reset["random_ground_pose"].fn.probability
+            self.event_manager.on_reset["random_ground_pose"].fn.probability
         )
 
         return extras
 
     def log_metrics(self, extras: dict):
-        base_pos = self.robot_manager.base_pos
-        height_offset = self.terrain_manager.get_terrain_height(
+        base_pos = self.robot.get_pos()
+        height_offset = base_pos[:, 2]
+        height = height_offset - self.terrain_manager.get_terrain_height(
             base_pos[:, 0], base_pos[:, 1]
         )
-        extras["episode"]["Metrics / height_avg"] = torch.mean(
-            base_pos[:, 2] - height_offset
-        )
+        height = height.unsqueeze(-1)
+        extras["episode"]["Metrics / height_avg"] = torch.mean(height)
 
         return extras
 
@@ -667,7 +660,7 @@ class SpiderRobotEnv(BaseSpiderRobotEnv):
             )
 
             # Start more episodes from a random pose
-            random_pose = self.robot_manager.on_reset["random_ground_pose"].fn
+            random_pose = self.event_manager.on_reset["random_ground_pose"].fn
             random_pose.probability = min(
                 random_pose.probability + RANDOM_POSE_PROBABILITY_INC,
                 RANDOM_POSE_PROBABILITY_MAX,

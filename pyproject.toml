@@ -8,7 +8,7 @@ dependencies = [
     "anthropic>=0.40.0",
     "python-dotenv>=1.0.0",
     "genesis-forge>=1.2.0",
-    "genesis-world==1.4.7",
+    "genesis-world>=1.5.0",
     "numpy>=1.24.0",
     "hidapi>=0.15.0",
     "odrive>=0.6.7,<0.7.0",
