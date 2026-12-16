@@ -1,9 +1,11 @@
+import os
 import torch
 from typing import cast
 import genesis as gs
 
-from genesis_forge import GenesisEnv
+from genesis_forge import ManagedEnvironment, GenesisEnv, terrain
 from genesis_forge.managers import (
+    TerrainManager,
     PositionActionManager,
     RewardManager,
     TerminationManager,
@@ -20,15 +22,19 @@ from genesis_forge.managers.command.velocity_command import VelocityCommandRange
 from genesis_forge.mdp import reset, rewards, terminations, observations
 
 
-from spiderbot.environment import BaseSpiderRobotEnv, Terrain, EnvMode
+from spiderbot.environment import Terrain, EnvMode
 from spiderbot.mdp.commands import (
     FlatTerrainHeightCommandManager,
     FlatTerrainAttitudeCommandManager,
 )
 from spiderbot.mdp.foot_angle import FootAngleMdp
 from spiderbot.mdp.friction import randomize_terrain_friction
-from spiderbot.mdp.reset import random_ground_pose
 from spiderbot.locomotion.ground_positions import RANDOM_GROUND_POSES
+
+
+THIS_DIR = os.path.dirname(os.path.abspath(__file__))
+SPIDER_XML = os.path.abspath(os.path.join(THIS_DIR, "../../model/dog/SpiderDog.xml"))
+
 
 CURRICULUM_CHECK_EVERY_STEPS = 1200
 CURRICULUM_AVG_SAMPLES = 5
@@ -67,10 +73,7 @@ SUPPLY_VOLTAGE = 44.4  # V, 12S nominal
 STABLE_HEIGHT = 0.118
 
 
-class SpiderRobotEnv(BaseSpiderRobotEnv):
-    """
-    SpiderBot locomotion environment
-    """
+class SpiderDogRobotEnv(ManagedEnvironment):
 
     def __init__(
         self,
@@ -80,8 +83,16 @@ class SpiderRobotEnv(BaseSpiderRobotEnv):
         headless: bool = True,
         mode: EnvMode = "train",
         terrain: Terrain = "flat",
-        height_sensor: bool = False,
     ):
+        super().__init__(
+            num_envs=num_envs,
+            dt=dt,
+            max_episode_length_sec=max_episode_length_sec,
+        )
+        self.headless = headless
+        self.mode = mode
+        self.terrain_type = terrain
+         
         self.curriculum_level = 1
         self.curriculum_samples = []
         self.curriculum_ep_length_samples = []
@@ -97,25 +108,118 @@ class SpiderRobotEnv(BaseSpiderRobotEnv):
             self.max_velocity_z = 1.0
             self.velocity_inc = 0.025
 
-        super().__init__(
-            num_envs=num_envs,
-            dt=dt,
-            max_episode_length_sec=max_episode_length_sec,
-            headless=headless,
-            mode=mode,
-            terrain=terrain,
-            height_sensor=height_sensor,
-        )
+        self.construct_scene(terrain)
 
     """
     Operations
     """
+
+    def construct_scene(self, terrain_type: Terrain) -> gs.Scene:
+        """
+        Construct the environment scene.
+        """
+        self.scene = gs.Scene(
+            show_viewer=not self.headless,
+            sim_options=gs.options.SimOptions(dt=self.dt, substeps=4),
+            viewer_options=gs.options.ViewerOptions(
+                camera_pos=(-2.25, -1.25, 1.25),
+                camera_lookat=(0.0, 0.0, 0.0),
+                camera_fov=40,
+                refresh_rate=60,
+            ),
+            vis_options=gs.options.VisOptions(rendered_envs_idx=[0]),
+            rigid_options=gs.options.RigidOptions(
+                constraint_solver=gs.constraint_solver.Newton,
+                enable_collision=True,
+                enable_joint_limit=True,
+                enable_self_collision=True,
+                enable_neutral_collision=False,
+                batch_links_info=True,
+                batch_dofs_info=True,
+                multiplier_collision_broad_phase=32,
+                max_collision_pairs=64, # 40 without box subterrain
+            ),
+        )
+
+        # Create terrain
+        subterrains = [terrain.Flat(name="flat")]
+        if terrain_type == "mixed":
+            subterrains += [
+                terrain.Flat(name="flat"),
+                terrain.RandomUniform(
+                    name="rough",
+                    min_height=0.0,
+                    max_height=0.08,
+                    step=0.04,
+                    downsampled_scale=0.25,
+                    border_width=0.5,
+                ),
+                terrain.RandomGrid(
+                    name="box",
+                    grid_width=0.25,
+                    grid_height=0.04,
+                    platform_width=0.0,
+                    horizontal_scale=0.0625,
+                ),
+            ]
+        self.terrain_layout = terrain.TerrainLayout(
+            self.scene,
+            pos=(-12, -12, 0),
+            subterrain_size=(24, 24),
+            vertical_scale=0.001,
+            grid=[subterrains],
+        )
+        self.terrain = self.terrain_layout.entity
+
+        # Robot
+        self.robot = self.scene.add_entity(
+            gs.morphs.MJCF(
+                file=SPIDER_XML,
+                pos=[0.0, 0.0, 0.118],
+                quat=[1.0, 0.0, 0.0, 0.0],
+            ),
+        )
+
+        # IMU Sensor, at the IMU link origin (the center of the top of the IMU circuit board)
+        self.imu = self.scene.add_sensor(
+            gs.sensors.IMU(
+                entity_idx=self.robot.idx,
+                link_idx_local=self.robot.get_link("IMU").idx_local,
+                euler_offset=(0.0, 0.0, 0.0),
+                acc_noise=(0.01, 0.01, 0.01),
+                gyro_noise=(0.01, 0.01, 0.01),
+                acc_random_walk=(0.001, 0.001, 0.001),
+                gyro_random_walk=(0.001, 0.001, 0.001),
+                delay=self.dt,
+                jitter=self.dt,
+            )
+        )
+    
+        # Add camera
+        self.camera = self.scene.add_camera(
+            pos=(-2.5, -1.5, 1.25),
+            lookat=(0.0, 0.0, 0.0),
+            res=(1280, 720),
+            fov=40,
+            env_idx=0,
+            debug=True,
+        )
+        self.camera.follow_entity(self.robot, smoothing=0.05)
+
+        # Follow the robot in the viewer. (A GUI camera window would open an OpenCV/Qt
+        # window, which deadlocks with the viewer thread and freezes the process.)
+        if self.mode == "play" and not self.headless:
+            self.scene.viewer.follow_entity(self.robot, smoothing=0.05)
+
+        return self.scene
 
     def config(self):
         """
         Configure the environment managers.
         """
         super().config()
+
+        self.terrain_manager = TerrainManager(self, layout=self.terrain_layout)
 
         # Foot angle monitor
         self.foot_angle_mdp = FootAngleMdp(self, foot_name_pattern="[RL][1-4]_Foot")
@@ -135,31 +239,6 @@ class SpiderRobotEnv(BaseSpiderRobotEnv):
                         )
                         if self.mode == "train"
                         else reset.position(position=(0.0, 0.0, STABLE_HEIGHT))
-                    ),
-                },
-                # Must come after "position", since it builds on the position and heading.
-                # The probability is increased by the curriculum.
-                "random_ground_pose": {
-                    "fn": random_ground_pose(
-                        poses=RANDOM_GROUND_POSES,
-                        terrain_manager=self.terrain_manager,
-                        probability=RANDOM_POSE_PROBABILITY_START,
-                    ),
-                },
-                # Setting the mass is slow (~120ms per call), so only re-randomize it
-                # every ~10 iterations, instead of on every reset.
-                "random_mass": {
-                    "fn": reset.randomize_link_mass_shift(
-                        mass_range=(0.0, 5.0),
-                        link_name="Body",
-                        min_step_count_between_reset=250,
-                    ),
-                },
-                "friction": {
-                    "fn": randomize_terrain_friction(
-                        terrain=self.terrain,
-                        link_names=["[RL][1-4]_Foot"],
-                        friction_range=(0.4, 1.5),
                     ),
                 },
             },
@@ -492,7 +571,7 @@ class SpiderRobotEnv(BaseSpiderRobotEnv):
                     "scale": 0.1,
                 },
                 "force": {
-                    "fn": lambda env: self.robot.get_dofs_force(),
+                    "fn": lambda env: self.action_manager.get_dofs_force(),
                     "scale": 0.1,
                 },
                 "power": {
@@ -529,6 +608,26 @@ class SpiderRobotEnv(BaseSpiderRobotEnv):
             self.update_curriculum()
         return result
 
+    def height_sensor_observation(self, env: GenesisEnv) -> torch.Tensor:
+        # Get height above terrain from simulator
+        base_pos = self.robot.get_pos()
+        height_offset = self.terrain_manager.get_terrain_height(
+            base_pos[:, 0], base_pos[:, 1]
+        )
+        height = base_pos[:, 2] - height_offset
+        return height.unsqueeze(-1)  # (n_envs, 1)
+
+    def imu_observation(self, env: GenesisEnv) -> torch.Tensor:
+        """
+        Makes an IMU reading and returns the concatenated linear acceleration and angular velocity readings.
+
+        Returns:
+            torch.Tensor: Shape (n_envs, 6): [lin_acc_xyz, ang_vel_xyz] per env.
+                        Shape: (num_envs, 6)
+        """
+        value = self.imu.read()
+        return torch.cat([value.lin_acc, value.ang_vel], dim=-1)
+    
     def log_curriculum(self, extras: dict):
         extras["episode"]["Curriculum / curriculum_level"] = self.curriculum_level
         vel_range = cast(VelocityCommandRange, self.vel_command_manager.range)
@@ -540,9 +639,6 @@ class SpiderRobotEnv(BaseSpiderRobotEnv):
         extras["episode"]["Curriculum / energy_weight"] = self.reward_manager[
             "energy"
         ].weight
-        extras["episode"]["Curriculum / random_pose_probability"] = (
-            self.robot_manager.on_reset["random_ground_pose"].fn.probability
-        )
 
         return extras
 
@@ -628,13 +724,6 @@ class SpiderRobotEnv(BaseSpiderRobotEnv):
             )
             self.vel_command_manager.increment_range(
                 "ang_vel_z", self.velocity_inc, limit=self.max_velocity_z
-            )
-
-            # Start more episodes from a random pose
-            random_pose = self.robot_manager.on_reset["random_ground_pose"].fn
-            random_pose.probability = min(
-                random_pose.probability + RANDOM_POSE_PROBABILITY_INC,
-                RANDOM_POSE_PROBABILITY_MAX,
             )
 
             # Ask for more energy efficiency

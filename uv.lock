@@ -2139,8 +2139,12 @@ wheels = [
 
 [[package]]
 name = "packages"
-version = "0.0.0"
-source = { directory = "../genesis-forge" }
+version = "0.1.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/80/e5/d2357ad6c6ad75afb16629f6779d61d84305348f2fec4130042d8244bbf9/packages-0.1.0.tar.gz", hash = "sha256:0f9116b42fcda9e4c20c23fffecd04fea552f4231cb42ee0e970a66127a2195c", size = 804, upload-time = "2019-12-29T15:46:55.908Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/eb/57/62bb00f35c704756319c1debd06bb94e9771e946c10930f3c27aa0884990/packages-0.1.0-py3-none-any.whl", hash = "sha256:31f14822956bc62f8d9e1da2f80d863dabf9d70d3c5c03443389f901a0a267c7", size = 1023, upload-time = "2019-12-29T15:46:54.711Z" },
+]
 
 [[package]]
 name = "packaging"
@@ -3075,7 +3079,7 @@ requires-dist = [
     { name = "hidapi", specifier = ">=0.15.0" },
     { name = "numpy", specifier = ">=1.24.0" },
     { name = "odrive", specifier = ">=0.6.7,<0.7.0" },
-    { name = "packages", directory = "../genesis-forge" },
+    { name = "packages" },
     { name = "python-can", extras = ["serial"], specifier = ">=4.6.1" },
     { name = "python-dotenv", specifier = ">=1.0.0" },
     { name = "pyyaml", specifier = ">=6.0.3" },

@@ -174,10 +174,6 @@
               </body>
             </body>
           </body>
-          <body name="R1_97763A422_18-8-Stainless-Steel-Button-Head-Hex-Drive-Screws" pos="0.01769749588593804 0.08576296523421835 0.13238027618801032" quat="1.0 9.783767612797287e-16 6.162975822039155e-33 1.4088911579581858e-19">
-            <geom mesh="97763A422_18-8 Stainless Steel Button Head Hex Drive Screws_visual" name="R1_97763A422_18-8-Stainless-Steel-Button-Head-Hex-Drive-Screws_97763A422_18-8 Stainless Steel Button Head Hex Drive Screws_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="97763A422_18-8 Stainless Steel Button Head Hex Drive Screws_mat" />
-            <inertial mass="0.0" pos="-0.22581482360189434 0.0952171295489953 -0.0006999999999958647" fullinertia="0.0 0.0 0.0 0.0 0.0 0.0" />
-          </body>
         </body>
         <body name="R1_Hip-assembly_Motor" pos="-7.460698725481052e-16 0.12822234157639403 0.07605091485471992" quat="-5.410679340968121e-14 0.7071067811865551 -5.40257969713053e-14 -0.7071067811865398">
           <geom mesh="Motor_visual" name="R1_Hip-assembly_Motor_Motor_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="Motor_mat" />
@@ -297,10 +293,6 @@
                 <inertial mass="0.003960834241107726" pos="-1.9300534761914206e-07 1.0086124650760996e-07 -0.005506903998607906" fullinertia="9.323524632682104e-08 9.323852659983004e-08 3.0835395858918885e-08 1.7837416600582578e-14 7.707322373660644e-13 -7.565711223813869e-13" />
               </body>
             </body>
-          </body>
-          <body name="L1_97763A422_18-8-Stainless-Steel-Button-Head-Hex-Drive-Screws" pos="0.01769749588593804 0.08576296523421834 0.13238027618801032" quat="1.0 9.78985573603899e-16 -2.749543634458228e-16 1.7102462659371474e-19">
-            <geom mesh="97763A422_18-8 Stainless Steel Button Head Hex Drive Screws_visual" name="L1_97763A422_18-8-Stainless-Steel-Button-Head-Hex-Drive-Screws_97763A422_18-8 Stainless Steel Button Head Hex Drive Screws_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="97763A422_18-8 Stainless Steel Button Head Hex Drive Screws_mat" />
-            <inertial mass="0.0" pos="0.19018415661602608 0.09613824715856857 -0.0006999999999859707" fullinertia="0.0 0.0 0.0 0.0 0.0 0.0" />
           </body>
         </body>
         <body name="L1_Hip-assembly_Motor" pos="-7.460698725481052e-16 0.12822234157639403 0.0760509148547199" quat="-5.4106618771691195e-14 0.7071067811865551 -5.402570924638987e-14 -0.7071067811865398">
@@ -433,10 +425,6 @@
               </body>
             </body>
           </body>
-          <body name="R4_97763A422_18-8-Stainless-Steel-Button-Head-Hex-Drive-Screws" pos="0.017697495885938077 0.08576296523421836 0.1323802761880103" quat="1.0 9.783767612797287e-16 6.162975822039155e-33 1.4088911579581858e-19">
-            <geom mesh="97763A422_18-8 Stainless Steel Button Head Hex Drive Screws_visual" name="R4_97763A422_18-8-Stainless-Steel-Button-Head-Hex-Drive-Screws_97763A422_18-8 Stainless Steel Button Head Hex Drive Screws_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="97763A422_18-8 Stainless Steel Button Head Hex Drive Screws_mat" />
-            <inertial mass="0.0" pos="0.18818416151882408 0.09613381870852214 -0.0006999999999958158" fullinertia="0.0 0.0 0.0 0.0 0.0 0.0" />
-          </body>
         </body>
         <body name="R4_Hip-assembly_Motor" pos="-7.105427357601002e-16 0.12822234157639403 0.0760509148547199" quat="-5.410679340968121e-14 0.7071067811865551 -5.40257969713053e-14 -0.7071067811865398">
           <geom mesh="Motor_visual" name="R4_Hip-assembly_Motor_Motor_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="Motor_mat" />
@@ -556,10 +544,6 @@
                 <inertial mass="0.003960834241107726" pos="-1.9300534759665648e-07 1.0086124650765956e-07 -0.005506903998607906" fullinertia="9.323524632682072e-08 9.323852659988388e-08 3.083539585894599e-08 1.7837409704322042e-14 7.707322360925199e-13 -7.565711215371716e-13" />
               </body>
             </body>
-          </body>
-          <body name="L4_97763A422_18-8-Stainless-Steel-Button-Head-Hex-Drive-Screws" pos="0.017697495885938004 0.0857629652342183 0.1323802761880103" quat="1.0 9.78376761279729e-16 4.4689521509739195e-34 1.5595687118311167e-19">
-            <geom mesh="97763A422_18-8 Stainless Steel Button Head Hex Drive Screws_visual" name="L4_97763A422_18-8-Stainless-Steel-Button-Head-Hex-Drive-Screws_97763A422_18-8 Stainless Steel Button Head Hex Drive Screws_visual_geom" type="mesh" pos="0 0 0" quat="1 0 0 0" material="97763A422_18-8 Stainless Steel Button Head Hex Drive Screws_mat" />
-            <inertial mass="0.0" pos="-0.2238148285046933 0.09522155799904153 -0.0006999999999972049" fullinertia="0.0 0.0 0.0 0.0 0.0 0.0" />
           </body>
         </body>
         <body name="L4_Hip-assembly_Motor" pos="-7.815970093361102e-16 0.128222341576394 0.0760509148547199" quat="-5.41066294262033e-14 0.7071067811865551 -5.4025719900901884e-14 -0.7071067811865398">

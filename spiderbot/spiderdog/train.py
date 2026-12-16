@@ -14,7 +14,7 @@ from genesis_forge.wrappers import (
     VideoWrapper,
     RslRlWrapper,
 )
-from .environment import SpiderRobotEnv
+from .environment import SpiderDogRobotEnv
 from rsl_rl.runners import OnPolicyRunner
 
 THIS_DIR = path.dirname(path.abspath(__file__))
@@ -33,12 +33,6 @@ parser.add_argument("-d", "--device", type=str, default="gpu")
 parser.add_argument("-c", "--config", type=str, default=DEFAULT_RSL_CONFIG)
 parser.add_argument(
     "-t", "--terrain", type=str, default="mixed", help="Set terrain: flat, rough, mixed"
-)
-parser.add_argument(
-    "--lidar",
-    action="store_true",
-    default=False,
-    help="Enable the lidar height sensor.",
 )
 parser.add_argument("-e", "--experiment_name", type=str)
 parser.add_argument(
@@ -103,8 +97,6 @@ def main():
         experiment_name = args.experiment_name
     else:
         experiment_name += f"_{args.terrain}"
-        if args.lidar:
-            experiment_name += "_lidar"
     log_path = path.join(log_base_dir, experiment_name)
     resume_path = None
     if args.resume:
@@ -130,11 +122,10 @@ def main():
 
     # Create environment
     gs.init(logging_level="warning", backend=backend, performance_mode=True, seed=seed)
-    env = SpiderRobotEnv(
+    env = SpiderDogRobotEnv(
         num_envs=args.num_envs,
         headless=True,
         terrain=args.terrain,
-        height_sensor=args.lidar,
     )
 
     # Record videos in regular intervals
